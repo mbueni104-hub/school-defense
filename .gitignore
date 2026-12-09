@@ -1,0 +1,7 @@
+# 只发布游戏本体（index.html + assets），以下素材留在本机
+art_samples/
+promo/
+*.mp3
+*.mp4
+_*.html
+.DS_Store
