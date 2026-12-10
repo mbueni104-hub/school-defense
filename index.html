@@ -54,7 +54,9 @@ canvas#c{position:absolute;left:0;top:34px;width:1000px;height:590px;display:blo
 #menu{background:#f3ead6 radial-gradient(rgba(36,50,79,.07) 1px,transparent 1.5px) 0 0/18px 18px}
 #menu .tip{color:#24324f}
 #menu .logo{height:clamp(110px,34vh,240px);width:auto;display:block}
-.menubtns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+.menubtns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;transition:opacity .3s}
+#menu.loading .menubtns{opacity:.35;pointer-events:none}
+#loadtip{font-weight:bold;color:#24324f;font-size:clamp(15px,4.4vh,19px);min-height:1.4em}
 .imgbtn{background:none;border:none;padding:0;cursor:pointer;transition:transform .08s}
 .imgbtn img{height:clamp(46px,12.5vh,66px);width:auto;display:block}
 .imgbtn:active{transform:translateY(3px)}
@@ -80,26 +82,27 @@ canvas#c{position:absolute;left:0;top:34px;width:1000px;height:590px;display:blo
 <div id="app">
   <canvas id="c" width="1000" height="590"></canvas>
   <div id="top">
-    <div id="sunbox"><img class="ic" src="assets/flower.webp" alt="小红花"><div id="sun">150</div></div>
+    <div id="sunbox"><img class="ic" src="assets/flower.webp?v=20261210a" alt="小红花"><div id="sun">150</div></div>
     <div id="cards"></div>
-    <div class="tool" id="shovelBtn" title="铲子 (S)：移除自己的植物"><img class="ti" src="assets/tool_shovel.webp" alt=""><small>铲子</small></div>
-    <div class="tool" id="pauseBtn" title="暂停 (空格)"><img class="ti" src="assets/tool_pause.webp" alt=""><small>暂停</small></div>
-    <div class="tstack"><div class="tool half" id="speedBtn" title="加速"><img class="ti" src="assets/tool_speed.webp" alt=""><small>1倍速</small></div><div class="tool half" id="musBtn" title="音乐/音效开关">🎵<small>全开</small></div></div>
-    <div class="tool" id="menuBtn" title="返回菜单"><img class="ti" src="assets/tool_home.webp" alt=""><small>菜单</small></div>
+    <div class="tool" id="shovelBtn" title="铲子 (S)：移除自己的植物"><img class="ti" src="assets/tool_shovel.webp?v=20261210a" alt=""><small>铲子</small></div>
+    <div class="tool" id="pauseBtn" title="暂停 (空格)"><img class="ti" src="assets/tool_pause.webp?v=20261210a" alt=""><small>暂停</small></div>
+    <div class="tstack"><div class="tool half" id="speedBtn" title="加速"><img class="ti" src="assets/tool_speed.webp?v=20261210a" alt=""><small>1倍速</small></div><div class="tool half" id="musBtn" title="音乐/音效开关">🎵<small>全开</small></div></div>
+    <div class="tool" id="menuBtn" title="返回菜单"><img class="ti" src="assets/tool_home.webp?v=20261210a" alt=""><small>菜单</small></div>
   </div>
 </div>
 
-  <div id="menu" class="overlay">
-    <img class="logo" src="assets/logo.webp" alt="学生大战老师 · 校园保卫战">
+  <div id="menu" class="overlay loading">
+    <img class="logo" src="assets/logo.webp?v=20261210a" alt="学生大战老师 · 校园保卫战">
+    <div id="loadtip">🎨 美术资源加载中… 0%</div>
     <div class="menubtns">
-      <button class="imgbtn" id="advBtn"><img src="assets/btn_adv.webp" alt="冒险模式"></button>
-      <button class="imgbtn" id="beltBtn"><img src="assets/btn_belt.webp" alt="传送带模式"></button>
-      <button class="imgbtn" id="bossBtn"><img src="assets/btn_boss.webp" alt="校长决战"></button>
-      <button class="imgbtn" id="dexBtn"><img src="assets/btn_dex.webp" alt="图鉴"></button>
+      <button class="imgbtn" id="advBtn"><img src="assets/btn_adv.webp?v=20261210a" alt="冒险模式"></button>
+      <button class="imgbtn" id="beltBtn"><img src="assets/btn_belt.webp?v=20261210a" alt="传送带模式"></button>
+      <button class="imgbtn" id="bossBtn"><img src="assets/btn_boss.webp?v=20261210a" alt="校长决战"></button>
+      <button class="imgbtn" id="dexBtn"><img src="assets/btn_dex.webp?v=20261210a" alt="图鉴"></button>
     </div>
     <div id="levels" style="display:none"></div>
     <div class="tip">
-      <img src="assets/flower.webp" alt="" style="width:1.15em;height:1.15em;vertical-align:-.2em"> 点小红花收集，派同学挡住老师<br>
+      <img src="assets/flower.webp?v=20261210a" alt="" style="width:1.15em;height:1.15em;vertical-align:-.2em"> 点小红花收集，派同学挡住老师<br>
       👆 把卡片<b>拖到</b>格子上种下<br>
       🧪 卡片拖到植物身上 = <b>合成</b><br>
       🚨 小推车用完，老师再进门就输
@@ -812,9 +815,10 @@ function drawBoss(g,b,x,y,s=1){
 
 // ====================== 背景 ======================
 const bg=document.createElement('canvas'); bg.width=W; bg.height=H;
-const mkImg=src=>{ if(typeof Image==='undefined') return {}; const im=new Image(); im.src=src; return im; };
+const ALLIMG=[];
+const mkImg=src=>{ if(typeof Image==='undefined') return {}; const im=new Image(); im.src=src; ALLIMG.push(im); return im; };
 const ready=im=>im&&im.complete&&im.naturalWidth>0;
-const CLASSROOM_IMG=mkImg('assets/classroom.webp'), CART_IMG=mkImg('assets/cart.webp'), FIREBALL_IMG=mkImg('assets/fireball.webp');
+const CLASSROOM_IMG=mkImg('assets/classroom.webp?v=20261210a'), CART_IMG=mkImg('assets/cart.webp?v=20261210a'), FIREBALL_IMG=mkImg('assets/fireball.webp?v=20261210a');
 function buildBg(){
   const g=bg.getContext('2d'); g.clearRect(0,0,W,H);
   g.fillStyle='#b9c8dc'; g.fillRect(0,0,W,GY);
@@ -839,11 +843,11 @@ buildBg(); if(CLASSROOM_IMG.addEventListener) CLASSROOM_IMG.addEventListener('lo
 const SPR={};
 ['xueba','pencil','eraser','tallbook','butter','bomb','fire','xueshen','xuebaShooter','healer','bookworm','monitor','examTrap','nightOwl','machine','eraserShooter','pierce',
  'butterShooter','blastPencil','firePencil','fireMachine','bouncy','megaWall','eraserPult','whiteout','hotEraser','encyclopedia','bookPult','examWall','torchShelf','butterMaster',
- 'paperBomber','fireLobber','chainBomb','finalBomb','crossFire'].forEach(k=>SPR[k]=mkImg('assets/spr/'+k+'.webp'));
+ 'paperBomber','fireLobber','chainBomb','finalBomb','crossFire'].forEach(k=>SPR[k]=mkImg('assets/spr/'+k+'.webp?v=20261210a'));
 ['teacher','armed','prep','door','guard','giant','imp','armedPrep','armedDoor','pe','director','captain','giantGuard','boss','armed_nohat','prep_angry','door_noshield',
  'guard_nohelmet','armedPrep_angry','armedDoor_noshield','director_nocase','giantGuard_nohelmet',
- 'pe_run','teacher_noglass','prep_noglass','prep_angry_noglass','armedPrep_noglass','armedPrep_angry_noglass'].forEach(k=>SPR['t_'+k]=mkImg('assets/spr/t_'+k+'.webp'));
-const DESK_IMG=mkImg('assets/desk.webp');
+ 'pe_run','teacher_noglass','prep_noglass','prep_angry_noglass','armedPrep_noglass','armedPrep_angry_noglass'].forEach(k=>SPR['t_'+k]=mkImg('assets/spr/t_'+k+'.webp?v=20261210a'));
+const DESK_IMG=mkImg('assets/desk.webp?v=20261210a');
 const PH={eraser:70,tallbook:92,megaWall:92,encyclopedia:102,examWall:92,torchShelf:94,bouncy:80,hotEraser:76,eraserShooter:76,bookworm:90,
   bomb:72,chainBomb:72,finalBomb:82,fire:78,crossFire:78,examTrap:50,whiteout:64};
 const WALLS={eraser:1,tallbook:1,megaWall:1,encyclopedia:1,examWall:1,torchShelf:1,bouncy:1,hotEraser:1,eraserShooter:1,bookworm:1};
@@ -973,9 +977,9 @@ function newGame(mode,level){
   if(mode==='belt') G.belt=['pencil','pencil'];
   PLANT_ORDER.forEach(k=>G.cardCd[k]=(cfg.easy||k==='xueba'||k==='pencil'||k==='eraser')?0:PD[k].cd*0.5);
   ['menu','end','dex'].forEach(id=>$(id).style.display='none');
-  $('sunbox').innerHTML=G.conveyor?'<div class="ic">🛤️</div><div style="font-size:15px">传送带</div>':'<img class="ic" src="assets/flower.webp" alt="小红花"><div id="sun">'+G.sun+'</div>';
+  $('sunbox').innerHTML=G.conveyor?'<div class="ic">🛤️</div><div style="font-size:15px">传送带</div>':'<img class="ic" src="assets/flower.webp?v=20261210a" alt="小红花"><div id="sun">'+G.sun+'</div>';
   $('cards').className=G.conveyor?'belt':'';
-  $('speedBtn').innerHTML='<img class="ti" src="assets/tool_speed.webp" alt=""><small>1倍速</small>';
+  $('speedBtn').innerHTML='<img class="ti" src="assets/tool_speed.webp?v=20261210a" alt=""><small>1倍速</small>';
   renderCards();
   banner(cfg.name,2.5); SFX.start(); MUS.paused=null;
 }
@@ -1355,8 +1359,8 @@ function showEnd(ok){
   let next='';
   if(ok&&G.mode==='adventure'){ next=G.level<LEVELS.length-1?`<button class="btn" id="nextBtn">下一关 ▶</button>`:`<button class="btn" id="nextBtn">👔 挑战校长！</button>`; }
   e.innerHTML= ok
-    ?`<img class="endart" src="assets/end_win.webp" alt=""><h1>🔔 放学啦！</h1><h2>你守住了教室，老师们都被赶回办公室了！</h2>${G.mode==='boss'?'<h2>🎉 连校长都被打败了，学校是同学们的啦！</h2>':''}`
-    :`<img class="endart" src="assets/end_lose.webp" alt=""><h1>🚨 警铃大作！</h1><h2>老师闯进了教室……全班都要被留堂了！</h2>`;
+    ?`<img class="endart" src="assets/end_win.webp?v=20261210a" alt=""><h1>🔔 放学啦！</h1><h2>你守住了教室，老师们都被赶回办公室了！</h2>${G.mode==='boss'?'<h2>🎉 连校长都被打败了，学校是同学们的啦！</h2>':''}`
+    :`<img class="endart" src="assets/end_lose.webp?v=20261210a" alt=""><h1>🚨 警铃大作！</h1><h2>老师闯进了教室……全班都要被留堂了！</h2>`;
   e.innerHTML+=`<div>${next}<button class="btn" id="againBtn">🔁 再来一次</button><button class="btn" id="toMenuBtn">🏠 返回菜单</button></div>`;
   const nb=$('nextBtn'); if(nb) nb.onclick=()=>{ if(G.level<LEVELS.length-1) newGame('adventure',G.level+1); else newGame('boss'); };
   $('againBtn').onclick=()=>newGame(G.mode,G.level);
@@ -1365,9 +1369,9 @@ function showEnd(ok){
 
 // ====================== 卡片 UI ======================
 const MERGE_KEYS=['xueshen','xuebaShooter','healer','bookworm','monitor','examTrap','nightOwl','machine','eraserShooter','pierce','butterShooter','blastPencil','firePencil','fireMachine','bouncy','megaWall','eraserPult','whiteout','hotEraser','encyclopedia','bookPult','examWall','torchShelf','butterMaster','paperBomber','fireLobber','chainBomb','finalBomb','crossFire'];
-const MERGE_ART=Object.fromEntries(MERGE_KEYS.map(k=>[k,'assets/merge_'+k+'.webp']));
-const CARD_ART=Object.fromEntries(['xueba','pencil','eraser','tallbook','butter','bomb','fire'].map(k=>[k,'assets/card_'+k+'.webp']));
-const FLOWER_IMG=typeof Image!=='undefined'?new Image():{}; FLOWER_IMG.src='assets/flower.webp';
+const MERGE_ART=Object.fromEntries(MERGE_KEYS.map(k=>[k,'assets/merge_'+k+'.webp?v=20261210a']));
+const CARD_ART=Object.fromEntries(['xueba','pencil','eraser','tallbook','butter','bomb','fire'].map(k=>[k,'assets/card_'+k+'.webp?v=20261210a']));
+const FLOWER_IMG=typeof Image!=='undefined'?new Image():{}; FLOWER_IMG.src='assets/flower.webp?v=20261210a';
 function cardCanvas(type,w=70,h=41,scale=0.44){
   const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; cv.style.width=w+'px'; cv.style.height=h+'px';
   const g=cv.getContext('2d'); g.scale(2,2); g.translate(w/2,h/2-1); g.scale(scale,scale); drawPlant(g,type,0,0,0,null); return cv;
@@ -1380,7 +1384,7 @@ function renderCards(){
     if(CARD_ART[t]){ const im=document.createElement('img'); im.className='art'; im.src=CARD_ART[t]; d.appendChild(im); } else d.appendChild(cardCanvas(t));
     const inf=document.createElement('div'); inf.className='inf'; d.appendChild(inf);
     const nm=document.createElement('div'); nm.className='nm'; nm.textContent=PD[t].short; inf.appendChild(nm);
-    if(!G.conveyor){ const c=document.createElement('div'); c.className='cost'; c.innerHTML='<img src="assets/flower.webp" alt="">'+PD[t].cost; inf.appendChild(c);
+    if(!G.conveyor){ const c=document.createElement('div'); c.className='cost'; c.innerHTML='<img src="assets/flower.webp?v=20261210a" alt="">'+PD[t].cost; inf.appendChild(c);
       const m=document.createElement('div'); m.className='cdm'; d.appendChild(m); }
     d.title=PD[t].name+'：'+TIP[t]+(n<9?`（快捷键 ${n+1}）`:'');
     d.onpointerdown=e=>{ e.preventDefault(); if(!G||G.over||G.paused) return; if(G.sel===i){ G.sel=null; return; } selectCard(i); if(G.sel===i){ drag={sx:e.clientX,sy:e.clientY,moved:false}; G.dragPos=null; } };
@@ -1403,7 +1407,7 @@ function updateCardsUI(){
       d.querySelector('.cdm').style.height=(G.cardCd[key]/pd.cd*100)+'%'; }
   }
   $('shovelBtn').classList.toggle('sel',G.shovel);
-  const pb=$('pauseBtn'), pl=G.paused?'继续':'暂停'; if(pb.dataset.l!==pl){ pb.dataset.l=pl; pb.innerHTML='<img class="ti" src="assets/tool_pause.webp" alt=""><small>'+pl+'</small>'; pb.classList.toggle('sel',G.paused); }
+  const pb=$('pauseBtn'), pl=G.paused?'继续':'暂停'; if(pb.dataset.l!==pl){ pb.dataset.l=pl; pb.innerHTML='<img class="ti" src="assets/tool_pause.webp?v=20261210a" alt=""><small>'+pl+'</small>'; pb.classList.toggle('sel',G.paused); }
 }
 function selectedType(){ if(G.sel==null) return null; return G.conveyor?G.belt[G.sel]:G.sel; }
 function tryPlant(r,c){
@@ -1482,7 +1486,7 @@ function render(){
   if(G.result==='lose'){ if(Math.sin(t*14)>0){ ctx.fillStyle='rgba(255,0,0,.35)'; ctx.fillRect(0,0,W,H); } emo(ctx,'🚨',60,60,60); txt(ctx,'🚨 警铃响了！老师进教室了！',W/2,H/2,44,'#fff','#8b0000'); }
   ctx.restore();
 }
-const ICON_TEACHER=mkImg('assets/icon_teacher.webp'), ICON_BOSS=mkImg('assets/icon_boss.webp');
+const ICON_TEACHER=mkImg('assets/icon_teacher.webp?v=20261210a'), ICON_BOSS=mkImg('assets/icon_boss.webp?v=20261210a');
 function headIcon(img,cx,cy,r){   // 圆形头像
   ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fillStyle='#fbf5e6'; ctx.fill(); ctx.clip();
   if(ready(img)) ctx.drawImage(img,cx-r,cy-r,r*2,r*2); else emo(ctx,'👨‍🏫',cx,cy,r*1.6);
@@ -1563,9 +1567,9 @@ window.addEventListener('keydown',e=>{
 });
 $('shovelBtn').onclick=()=>{ if(G&&!G.over){ G.shovel=!G.shovel; G.sel=null; } };
 $('pauseBtn').onclick=()=>{ if(G&&!G.over) G.paused=!G.paused; };
-$('speedBtn').onclick=()=>{ if(!G) return; G.speed=G.speed===1?2:1; $('speedBtn').innerHTML=`<img class="ti" src="assets/tool_speed.webp" alt=""><small>${G.speed}倍速</small>`; $('speedBtn').classList.toggle('sel',G.speed>1); };
+$('speedBtn').onclick=()=>{ if(!G) return; G.speed=G.speed===1?2:1; $('speedBtn').innerHTML=`<img class="ti" src="assets/tool_speed.webp?v=20261210a" alt=""><small>${G.speed}倍速</small>`; $('speedBtn').classList.toggle('sel',G.speed>1); };
 $('menuBtn').onclick=showMenu;
-function musBtnUI(){ const b=$('musBtn'); b.innerHTML='<img class="ti" src="assets/tool_music.webp" alt=""><small>'+['全开','仅音效','静音'][AUD.mode]+'</small>'; b.classList.toggle('off',AUD.mode===2); }
+function musBtnUI(){ const b=$('musBtn'); b.innerHTML='<img class="ti" src="assets/tool_music.webp?v=20261210a" alt=""><small>'+['全开','仅音效','静音'][AUD.mode]+'</small>'; b.classList.toggle('off',AUD.mode===2); }
 $('musBtn').onclick=()=>{ AUD.mode=(AUD.mode+1)%3; try{localStorage.setItem('sd_audio',AUD.mode);}catch(e){} A(); applyAudioMode(); musBtnUI(); MUS.next=0; };
 musBtnUI();
 
@@ -1582,7 +1586,7 @@ function dexCard(cv,name,sub,tip,weak){ const d=document.createElement('div'); d
   t.innerHTML=`<b>${name}</b>${sub?`<i>${sub}</i>`:''}<p>${tip}</p>${weak?`<p class="wk">克制：${weak}</p>`:''}`; d.appendChild(t); return d; }
 const plantCv=k=>smallCanvas(g=>{ g.translate(40,40); g.scale(0.72,0.72); drawPlant(g,k,0,0,0,null); });
 const TEACHER_KEYS=['teacher','armed','prep','door','guard','giant','imp','armedPrep','armedDoor','pe','director','captain','giantGuard','boss'];
-function teacherImg(k){ if(!TEACHER_KEYS.includes(k)) return null; const im=document.createElement('img'); im.src='assets/teacher_'+k+'.webp'; im.style.cssText='width:72px;height:84px;object-fit:contain;background:#fbf5e6;border-radius:10px;flex:none'; return im; }
+function teacherImg(k){ if(!TEACHER_KEYS.includes(k)) return null; const im=document.createElement('img'); im.src='assets/teacher_'+k+'.webp?v=20261210a'; im.style.cssText='width:72px;height:84px;object-fit:contain;background:#fbf5e6;border-radius:10px;flex:none'; return im; }
 function artImg(k){ const src=MERGE_ART[k]||CARD_ART[k]; if(!src) return null; const im=document.createElement('img'); im.src=src; im.style.cssText='width:72px;height:84px;object-fit:contain;background:#fbf5e6;border-radius:10px;flex:none'; return im; }
 let DEX_TAB='rule';
 function showDex(tab){
@@ -1604,7 +1608,7 @@ function showDex(tab){
     rule('🛤️ <b>传送带模式</b><br>不用小红花，卡片从传送带上送来。');
     rule('🥄 <b>铲子</b>：移除植物 &nbsp; ⏩ <b>加速</b> &nbsp; 🎵 <b>音乐开关</b>');
   } else if(DEX_TAB==='p'){
-    PLANT_ORDER.forEach(k=>{ let cv=plantCv(k); if(CARD_ART[k]){ cv=document.createElement('img'); cv.src=CARD_ART[k]; cv.style.cssText='width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none'; } gr.appendChild(dexCard(cv,PD[k].name,`<img src="assets/flower.webp" style="width:1em;height:1em;vertical-align:-.12em"> ${PD[k].cost}`,TIP[k])); });
+    PLANT_ORDER.forEach(k=>{ let cv=plantCv(k); if(CARD_ART[k]){ cv=document.createElement('img'); cv.src=CARD_ART[k]; cv.style.cssText='width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none'; } gr.appendChild(dexCard(cv,PD[k].name,`<img src="assets/flower.webp?v=20261210a" style="width:1em;height:1em;vertical-align:-.12em"> ${PD[k].cost}`,TIP[k])); });
   } else if(DEX_TAB==='h'){
     FUSE_LIST.forEach(([a,b,r])=>gr.appendChild(dexCard(artImg(r)||plantCv(r),PD[r].name,`${PD[a].short||PD[a].name} ＋ ${PD[b].short||PD[b].name}`,TIP[r])));
   } else if(DEX_TAB==='z'){
@@ -1626,6 +1630,21 @@ function showDex(tab){
   }
   D.scrollTop=0;
 }
+
+// ====================== 美术资源预加载（网络慢时先加载完再开始，避免看到备用画法） ======================
+(function(){
+  if(typeof Image==='undefined'||typeof document==='undefined'||!document.querySelectorAll) return;
+  const items=[...ALLIMG];
+  Object.values(CARD_ART).forEach(src=>{ const im=new Image(); im.src=src; items.push(im); });
+  document.querySelectorAll('#app img, #menu img').forEach(im=>items.push(im));
+  const t0=Date.now(), tip=$('loadtip'), menu=$('menu');
+  const tick=()=>{
+    const done=items.filter(i=>i.complete).length, pct=Math.round(done*100/items.length);
+    if(done>=items.length||Date.now()-t0>30000){ menu.classList.remove('loading'); tip.textContent=done>=items.length?'':'（部分美术还在加载，可以先开始玩）'; buildBg(); return; }
+    tip.textContent='🎨 美术资源加载中… '+pct+'%'; setTimeout(tick,200);
+  };
+  tick();
+})();
 
 // ====================== 自适应缩放（手机） ======================
 function fit(){ const app=$('app'); const s=Math.min(window.innerWidth/1000,window.innerHeight/624);
