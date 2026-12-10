@@ -816,7 +816,7 @@ function drawBoss(g,b,x,y,s=1){
 // ====================== 背景 ======================
 const bg=document.createElement('canvas'); bg.width=W; bg.height=H;
 const ALLIMG=[];
-const mkImg=src=>{ if(typeof Image==='undefined') return {}; const im=new Image(); im.src=src; ALLIMG.push(im); return im; };
+const mkImg=src=>{ if(typeof Image==='undefined') return {}; const im=new Image(); im._src=src; ALLIMG.push(im); return im; };
 const ready=im=>im&&im.complete&&im.naturalWidth>0;
 const CLASSROOM_IMG=mkImg('assets/classroom.webp?v=20261210a'), CART_IMG=mkImg('assets/cart.webp?v=20261210a'), FIREBALL_IMG=mkImg('assets/fireball.webp?v=20261210a');
 function buildBg(){
@@ -1381,7 +1381,9 @@ function renderCards(){
   const list=G.conveyor?G.belt.map((t,i)=>({t,i})):PLANT_ORDER.map(t=>({t,i:t}));
   list.forEach(({t,i},n)=>{
     const d=document.createElement('div'); d.className='card'; d.dataset.key=i;
-    if(CARD_ART[t]){ const im=document.createElement('img'); im.className='art'; im.src=CARD_ART[t]; d.appendChild(im); } else d.appendChild(cardCanvas(t));
+    if(CARD_ART[t]){ const im=document.createElement('img'); im.className='art'; let tr=0;
+      im.onerror=()=>{ tr++; if(tr<=2) setTimeout(()=>{ im.src=CARD_ART[t]+'&r='+tr; },400*tr); else if(im.parentNode) im.replaceWith(cardCanvas(t)); };
+      im.src=CARD_ART[t]; d.appendChild(im); } else d.appendChild(cardCanvas(t));
     const inf=document.createElement('div'); inf.className='inf'; d.appendChild(inf);
     const nm=document.createElement('div'); nm.className='nm'; nm.textContent=PD[t].short; inf.appendChild(nm);
     if(!G.conveyor){ const c=document.createElement('div'); c.className='cost'; c.innerHTML='<img src="assets/flower.webp?v=20261210a" alt="">'+PD[t].cost; inf.appendChild(c);
@@ -1631,27 +1633,40 @@ function showDex(tab){
   D.scrollTop=0;
 }
 
-// ====================== 美术资源预加载（网络慢时先加载完再开始，避免看到备用画法） ======================
+// ====================== 美术资源预加载 ======================
+// 分批下载（同时最多 6 张），失败自动重试 3 次；网络慢时先加载完再开始，避免看到备用画法
 (function(){
   if(typeof Image==='undefined'||typeof document==='undefined'||!document.querySelectorAll) return;
-  const items=[...ALLIMG];
-  Object.values(CARD_ART).forEach(src=>{ const im=new Image(); im.src=src; items.push(im); });
-  document.querySelectorAll('#app img, #menu img').forEach(im=>items.push(im));
+  const queue=[...ALLIMG]; Object.values(CARD_ART).forEach(src=>{ const im=new Image(); im._src=src; queue.push(im); });
+  const total=queue.length; let ok=0, settled=0, active=0;
   const t0=Date.now(), tip=$('loadtip'), menu=$('menu');
+  const load=(im,tries)=>{ active++;
+    im.onload=()=>{ active--; ok++; settled++; pump(); };
+    im.onerror=()=>{ active--; if(tries<3) setTimeout(()=>load(im,tries+1),400*(tries+1)); else { settled++; pump(); } };
+    im.src=im._src+(tries?'&r='+tries:''); };
+  const pump=()=>{ while(active<6&&queue.length) load(queue.shift(),0); };
+  pump();
+  // 页面里写死的图片（Logo、按钮、图标）加载失败也重试
+  document.querySelectorAll('img').forEach(im=>{ im.addEventListener('error',()=>{ const n=(+im.dataset.r||0)+1; if(n<=3){ im.dataset.r=n; setTimeout(()=>{ im.src=im.src.replace(/&r=\d+$/,'')+'&r='+n; },500*n); } }); });
   const tick=()=>{
-    const done=items.filter(i=>i.complete).length, pct=Math.round(done*100/items.length);
-    if(done>=items.length||Date.now()-t0>30000){ menu.classList.remove('loading'); tip.textContent=done>=items.length?'':'（部分美术还在加载，可以先开始玩）'; buildBg(); return; }
+    const pct=Math.round(settled*100/total);
+    if(settled>=total||Date.now()-t0>30000){ menu.classList.remove('loading'); tip.textContent=settled>=total?'':'（部分美术还在加载，可以先开始玩）'; buildBg(); return; }
     tip.textContent='🎨 美术资源加载中… '+pct+'%'; setTimeout(tick,200);
   };
   tick();
 })();
 
 // ====================== 自适应缩放（手机） ======================
-function fit(){ const app=$('app'); const s=Math.min(window.innerWidth/1000,window.innerHeight/624);
-  app.style.transform=`scale(${s})`; app.style.left=Math.max(0,(window.innerWidth-1000*s)/2)+'px'; app.style.top=Math.max(0,(window.innerHeight-624*s)/2)+'px'; }
+let FITW=0, FITH=0;
+const vpW=()=>Math.round((window.visualViewport&&window.visualViewport.width)||window.innerWidth||document.documentElement.clientWidth);
+const vpH=()=>Math.round((window.visualViewport&&window.visualViewport.height)||window.innerHeight||document.documentElement.clientHeight);
+function fit(){ const app=$('app'); FITW=vpW(); FITH=vpH(); const s=Math.min(FITW/1000,FITH/624);
+  app.style.transform=`scale(${s})`; app.style.left=Math.max(0,(FITW-1000*s)/2)+'px'; app.style.top=Math.max(0,(FITH-624*s)/2)+'px'; }
 // 阻止浏览器下拉刷新/页面回弹（图鉴等可滚动界面除外）
 document.addEventListener('touchmove',e=>{ if(!(e.target.closest&&e.target.closest('.overlay'))) e.preventDefault(); },{passive:false});
-window.addEventListener('resize',fit); window.addEventListener('orientationchange',()=>setTimeout(fit,300)); fit();
+window.addEventListener('resize',fit); window.addEventListener('orientationchange',()=>{ setTimeout(fit,300); setTimeout(fit,1000); });
+if(window.visualViewport) window.visualViewport.addEventListener('resize',fit);
+setInterval(()=>{ if(vpW()!==FITW||vpH()!==FITH) fit(); },500); fit();
 document.addEventListener('pointerdown',()=>A(),{once:true});
 
 // ====================== 主循环 ======================
