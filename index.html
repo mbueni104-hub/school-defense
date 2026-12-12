@@ -61,6 +61,19 @@ canvas#c{position:absolute;left:0;top:34px;width:1000px;height:590px;display:blo
 .imgbtn img{height:clamp(46px,12.5vh,66px);width:auto;display:block}
 .imgbtn:active{transform:translateY(3px)}
 #levels .btn{margin:4px}
+#dqqBar{position:absolute;left:0;right:0;bottom:14px;display:none;justify-content:center;gap:12px;z-index:3;pointer-events:none}
+#dqqBar .btn{pointer-events:auto}
+#cards.dqq{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+#cards.dqq .card{flex:none;width:82px}
+#cards.dqq .card .nm{font-size:11px;max-width:78px;overflow:hidden}
+.card.tabcard{background:#f2c14e;justify-content:center}
+.card.tabcard .big{font-size:30px;line-height:40px}
+#setp{background:#f3ead6}
+#setp h1{color:#24324f;text-shadow:none;font-size:clamp(26px,7vh,40px)}
+.setrow{display:flex;align-items:center;gap:14px;background:#fbf5e6;border:2.5px solid #24324f;border-radius:14px;padding:10px 18px;color:#24324f;font-size:clamp(16px,4.6vh,20px);font-weight:bold;min-width:300px;justify-content:space-between}
+.tog{width:58px;height:32px;border-radius:16px;background:#c9c0ad;position:relative;border:2px solid #24324f;cursor:pointer;flex:none}
+.tog::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fbf5e6;border:2px solid #24324f;transition:left .15s}
+.tog.on{background:#6a9e6e}.tog.on::after{left:27px}
 #dex{background:#2b2140;padding:0;gap:0}
 #dex>:first-child{margin-top:0}
 .dexbar{position:sticky;top:0;z-index:2;width:100%;background:#3e2a5c;display:flex;gap:6px;align-items:center;padding:8px max(8px,env(safe-area-inset-left));box-sizing:border-box;flex-wrap:wrap;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.4)}
@@ -81,28 +94,31 @@ canvas#c{position:absolute;left:0;top:34px;width:1000px;height:590px;display:blo
 <div id="rot"><div style="font-size:64px">📱↻</div>请把手机横过来玩<br><small style="color:#ddd">（竖屏也可以点下面继续）</small><button class="btn" onclick="this.parentNode.remove()">继续竖屏玩</button></div>
 <div id="app">
   <canvas id="c" width="1000" height="590"></canvas>
+  <div id="dqqBar"><button class="btn" id="dqqGo">⚔️ 开战！</button><button class="btn small" id="dqqClear">🧹 清空</button><button class="btn small" id="dqqRand">🎲 随机布阵</button></div>
   <div id="top">
-    <div id="sunbox"><img class="ic" src="assets/flower.webp?v=20261210a" alt="小红花"><div id="sun">150</div></div>
+    <div id="sunbox"><img class="ic" src="assets/flower.webp?v=20261212a" alt="小红花"><div id="sun">150</div></div>
     <div id="cards"></div>
-    <div class="tool" id="shovelBtn" title="铲子 (S)：移除自己的植物"><img class="ti" src="assets/tool_shovel.webp?v=20261210a" alt=""><small>铲子</small></div>
-    <div class="tool" id="pauseBtn" title="暂停 (空格)"><img class="ti" src="assets/tool_pause.webp?v=20261210a" alt=""><small>暂停</small></div>
-    <div class="tstack"><div class="tool half" id="speedBtn" title="加速"><img class="ti" src="assets/tool_speed.webp?v=20261210a" alt=""><small>1倍速</small></div><div class="tool half" id="musBtn" title="音乐/音效开关">🎵<small>全开</small></div></div>
-    <div class="tool" id="menuBtn" title="返回菜单"><img class="ti" src="assets/tool_home.webp?v=20261210a" alt=""><small>菜单</small></div>
+    <div class="tool" id="shovelBtn" title="铲子 (S)：移除自己的植物"><img class="ti" src="assets/tool_shovel.webp?v=20261212a" alt=""><small>铲子</small></div>
+    <div class="tool" id="pauseBtn" title="暂停 (空格)"><img class="ti" src="assets/tool_pause.webp?v=20261212a" alt=""><small>暂停</small></div>
+    <div class="tstack"><div class="tool half" id="speedBtn" title="加速"><img class="ti" src="assets/tool_speed.webp?v=20261212a" alt=""><small>1倍速</small></div><div class="tool half" id="musBtn" title="音乐/音效开关">🎵<small>全开</small></div></div>
+    <div class="tool" id="menuBtn" title="返回菜单"><img class="ti" src="assets/tool_home.webp?v=20261212a" alt=""><small>菜单</small></div>
   </div>
 </div>
 
   <div id="menu" class="overlay loading">
-    <img class="logo" src="assets/logo.webp?v=20261210a" alt="学生大战老师 · 校园保卫战">
+    <img class="logo" src="assets/logo.webp?v=20261212a" alt="学生大战老师 · 校园保卫战">
     <div id="loadtip">🎨 美术资源加载中… 0%</div>
     <div class="menubtns">
-      <button class="imgbtn" id="advBtn"><img src="assets/btn_adv.webp?v=20261210a" alt="冒险模式"></button>
-      <button class="imgbtn" id="beltBtn"><img src="assets/btn_belt.webp?v=20261210a" alt="传送带模式"></button>
-      <button class="imgbtn" id="bossBtn"><img src="assets/btn_boss.webp?v=20261210a" alt="校长决战"></button>
-      <button class="imgbtn" id="dexBtn"><img src="assets/btn_dex.webp?v=20261210a" alt="图鉴"></button>
+      <button class="imgbtn" id="advBtn"><img src="assets/btn_adv.webp?v=20261212a" alt="冒险模式"></button>
+      <button class="imgbtn" id="beltBtn"><img src="assets/btn_belt.webp?v=20261212a" alt="传送带模式"></button>
+      <button class="imgbtn" id="bossBtn"><img src="assets/btn_boss.webp?v=20261212a" alt="校长决战"></button>
+      <button class="imgbtn" id="dexBtn"><img src="assets/btn_dex.webp?v=20261212a" alt="图鉴"></button>
+      <button class="imgbtn" id="dqqBtn"><img src="assets/btn_dqq.webp?v=20261212a" alt="斗蛐蛐"></button>
     </div>
+    <div><button class="btn small" id="setBtn">⚙️ 设置</button></div>
     <div id="levels" style="display:none"></div>
     <div class="tip">
-      <img src="assets/flower.webp?v=20261210a" alt="" style="width:1.15em;height:1.15em;vertical-align:-.2em"> 点小红花收集，派同学挡住老师<br>
+      <img src="assets/flower.webp?v=20261212a" alt="" style="width:1.15em;height:1.15em;vertical-align:-.2em"> 点小红花收集，派同学挡住老师<br>
       👆 把卡片<b>拖到</b>格子上种下<br>
       🧪 卡片拖到植物身上 = <b>合成</b><br>
       🚨 小推车用完，老师再进门就输
@@ -110,6 +126,7 @@ canvas#c{position:absolute;left:0;top:34px;width:1000px;height:590px;display:blo
   </div>
   <div id="dex" class="overlay" style="display:none"></div>
   <div id="end" class="overlay" style="display:none"></div>
+  <div id="setp" class="overlay" style="display:none"></div>
 
 <script>
 'use strict';
@@ -128,6 +145,7 @@ const PD={
   pencil:  {name:'铅笔射手',short:'铅笔射手',cost:100,hp:300,cd:7.5,desc:'发射铅笔子弹。',shoot:{rate:1.4,kind:'pencil'}},
   eraser:  {name:'橡皮擦坚果',short:'橡皮坚果',cost:50,hp:4000,cd:30,desc:'超硬的橡皮擦，挡住老师。'},
   tallbook:{name:'课本高坚果',short:'课本坚果',cost:125,hp:8000,cd:30,desc:'厚厚的课本墙，比橡皮更耐啃。'},
+  oddBook: {name:'怪味书本',short:'怪味书本',cost:75,hp:300,cd:20,desc:'散发怪味的课本。老师啃一口就被熏晕，倒戈成同学这一边，转身去打别的老师。'},
   butter:  {name:'橡皮黄油投手',short:'黄油投手',cost:100,hp:300,cd:7.5,desc:'投出橡皮块，有时投出橡皮黄油把老师定住 4 秒；能越过盾牌。'},
   bomb:    {name:'考卷炸弹',short:'考卷炸弹',cost:150,hp:9999,cd:35,instant:1,desc:'满分考卷爆炸！炸飞 3×3 范围内的老师。'},
   fire:    {name:'超级无敌燃烧课本',short:'燃烧课本',cost:125,hp:9999,cd:35,instant:1,desc:'烧光整整一排的老师。'},
@@ -162,7 +180,7 @@ const PD={
   chainBomb:   {name:'连环考卷',hybrid:1,hp:9999,instant:1,desc:'考卷炸弹+考卷炸弹：先炸一次，原地留下一张新考卷，3 秒后再炸一次——期中考完还有期末。'},
   crossFire:   {name:'燃烧十字',hybrid:1,hp:9999,instant:1,desc:'燃烧课本+燃烧课本：同时烧掉整一排和整一列，呈十字形。'},
 };
-const PLANT_ORDER=['xueba','pencil','eraser','tallbook','butter','bomb','fire'];
+const PLANT_ORDER=['xueba','pencil','eraser','tallbook','butter','bomb','fire','oddBook'];
 // 合成表：把【卡片】种到【已有植物】上（顺序无关）
 const FUSE_LIST=[
   ['xueba','xueba','xueshen'],   ['xueba','pencil','xuebaShooter'], ['xueba','eraser','healer'],   ['xueba','tallbook','bookworm'],
@@ -181,7 +199,7 @@ function fuseResult(card,existing){
 }
 
 // 图鉴里的一句话说明（手机上好读）
-const TIP={xueba:'产出小红花',pencil:'发射铅笔',eraser:'便宜的墙，挡住老师',tallbook:'更厚更高的墙',butter:'抛投越过盾牌，有时定住老师',bomb:'炸飞 3×3',fire:'烧光一整排',
+const TIP={oddBook:'老师啃了会倒戈',xueba:'产出小红花',pencil:'发射铅笔',eraser:'便宜的墙，挡住老师',tallbook:'更厚更高的墙',butter:'抛投越过盾牌，有时定住老师',bomb:'炸飞 3×3',fire:'烧光一整排',
   machine:'连射 12 发，然后过热冷却 4 秒',eraserShooter:'又是墙，又能射铅笔',butterShooter:'黄油铅笔，定住一群老师',firePencil:'火焰铅笔：烧穿书盾，怕金属',fireMachine:'连射火焰铅笔，会过热',
   megaWall:'巨人砸不扁，还会回血',xuebaShooter:'产花 + 射铅笔',finalBomb:'炸飞 5×5，巨人也扛不住',eraserPult:'擦掉头盔和盾牌（3~4 倍）',
   xueshen:'产花更快，自动捡花',healer:'给周围 3×3 回血',bookworm:'会产花的墙',monitor:'作业本让老师减速一半',examTrap:'踩到的老师定住 10 秒',nightOwl:'疯狂产花，60 秒后累倒',
@@ -221,8 +239,8 @@ const LEVELS=[
   {name:'第5关 · 期末考试',count:32,flags:3,types:{teacher:2.5,armed:2,prep:2,door:1.5,guard:1.5,captain:1,armedDoor:0.6},giants:[1,2],giantTypes:['giant','giantGuard'],sun:300,gapMul:1.05},
 ];
 const BELT_CFG={name:'传送带模式 · 社团活动',count:56,flags:3,first:12,gapMul:0.65,types:{teacher:2.5,armed:2,prep:2,door:1.8,guard:2,imp:1,armedPrep:0.5,armedDoor:0.7,pe:0.8,director:0.5,captain:0.6},giants:[0,1,2],giantTypes:['giant','giantGuard','giant']};
-const BELT_W={pencil:3,eraser:2,tallbook:1,butter:2,bomb:1,fire:1,xueba:0};
-const BOSS_BELT_W={pencil:5,eraser:1.5,tallbook:1,butter:2,bomb:1.2,fire:1.5};
+const BELT_W={pencil:3,eraser:2,tallbook:1,butter:2,bomb:1,fire:1,oddBook:0.8,xueba:0};
+const BOSS_BELT_W={pencil:5,eraser:1.5,tallbook:1,butter:2,bomb:1.2,fire:1.5,oddBook:0.9};
 
 // ====================== 声音 & 音乐 ======================
 let AC=null;
@@ -590,6 +608,7 @@ function drawPlant(g,type,x,y,t,p){
   if(p&&!PD[type].instant&&!PD[type].trap){ const b=BOUNCE; g.translate(0,40); g.scale(1+0.06*b,1-0.09*b); g.translate(0,-40); }
   if(!drawPlantSprite(g,type,t,p)) drawBody(g,type,t,p);
   g.restore();
+  if(p&&g===ctx&&showHp('p')&&!PD[type].instant&&!PD[type].trap) hpBar(x,y+50,36,p.hp/p.maxhp,null);
   const S=PD[type].shoot;
   if(p&&S&&S.burst){ const w=34, bx=x-w/2, by=y-58;   // 机枪过热条
     g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(bx,by,w,5);
@@ -629,6 +648,7 @@ function drawBody(g,type,t,p){
       if(type==='eraserShooter') pencilShape(g,30-(p&&p.anim>0?6:0),-2,44,10,0);
       break;
     case 'tallbook': propFeet(g,40,12); propArms(g,28,0,t); drawTallBook(g,ratio); break;
+    case 'oddBook': propFeet(g,40,12); propArms(g,28,0,t); drawTallBook(g,ratio,'gold'); emo(g,'💜',16,-52+Math.sin(t*4)*3,20); break;
     case 'megaWall': propFeet(g,40,12); propArms(g,28,0,t); drawTallBook(g,ratio,true); g.save(); g.translate(14,24); g.scale(0.42,0.42); drawEraser(g,1); g.restore(); break;
     case 'bomb': g.translate(0,8); drawExam(g,p,false); break;
     case 'finalBomb': g.translate(0,8); drawExam(g,p,true); break;
@@ -762,6 +782,7 @@ function zombieLook(z){
 }
 function drawZombie(g,z,x,y){
   const A=drawZombieSprite(g,z,x,y);
+  if(A&&!z.dead){ if(z.charmed) emo(g,'💜',A.hx,A.top-6,16); if(g===ctx&&showHp('t')){ const tot=z.hp+z.armor+(z.armor2||0)+z.shield, mx=z.maxhp+z.armorMax+(z.armor2Max||0)+z.shieldMax; hpBar(x,A.top-12,isG(z)?60:42,tot/mx,G.mode==='dqq'?Math.ceil(tot):null,z.charmed); } }
   if(A){
     if(z.buff) emo(g,'⚡',A.hx+20,A.hy+6,15);
     if(z.type==='director'&&!z.dead){ g.strokeStyle='rgba(200,85,61,'+(0.25+0.25*BOUNCE).toFixed(3)+')'; g.lineWidth=2; for(let i=1;i<=2;i++){ g.beginPath(); g.arc(A.hx-48,A.top+34,10+i*9+BOUNCE*4,Math.PI*0.75,Math.PI*1.25); g.stroke(); } }
@@ -769,7 +790,7 @@ function drawZombie(g,z,x,y){
   }
   const walking=!z.dead&&!z.eating&&!(z.stun>0)&&!z.fly&&!z.push&&z.speed>0;
   const zz=walking?{...z,phase:BEAT*Math.PI*(z.angry||z.type==='imp'||z.type==='pe'?2:1)*(z.slow>0?0.5:1)+(isG(z)?Math.PI/2:0)}:z;
-  const look=zombieLook(zz); look.x=x; look.y=y+40+(z.yoff||0)-(walking||z.eating?(isG(z)?2:4)*BOUNCE:0);
+  const look=zombieLook(zz); if(z.charmed) look.dir=1; look.x=x; look.y=y+40+(z.yoff||0)-(walking||z.eating?(isG(z)?2:4)*BOUNCE:0);
   if(z.hit>0) g.globalAlpha=0.7;
   const top=drawPerson(g,look);
   g.globalAlpha=1;
@@ -818,7 +839,7 @@ const bg=document.createElement('canvas'); bg.width=W; bg.height=H;
 const ALLIMG=[];
 const mkImg=src=>{ if(typeof Image==='undefined') return {}; const im=new Image(); im._src=src; ALLIMG.push(im); return im; };
 const ready=im=>im&&im.complete&&im.naturalWidth>0;
-const CLASSROOM_IMG=mkImg('assets/classroom.webp?v=20261210a'), CART_IMG=mkImg('assets/cart.webp?v=20261210a'), FIREBALL_IMG=mkImg('assets/fireball.webp?v=20261210a');
+const CLASSROOM_IMG=mkImg('assets/classroom.webp?v=20261212a'), CART_IMG=mkImg('assets/cart.webp?v=20261212a'), FIREBALL_IMG=mkImg('assets/fireball.webp?v=20261212a');
 function buildBg(){
   const g=bg.getContext('2d'); g.clearRect(0,0,W,H);
   g.fillStyle='#b9c8dc'; g.fillRect(0,0,W,GY);
@@ -841,14 +862,14 @@ function buildBg(){
 buildBg(); if(CLASSROOM_IMG.addEventListener) CLASSROOM_IMG.addEventListener('load',buildBg);
 // ---------- 战场角色精灵图（来自图鉴插画，抠图去底） ----------
 const SPR={};
-['xueba','pencil','eraser','tallbook','butter','bomb','fire','xueshen','xuebaShooter','healer','bookworm','monitor','examTrap','nightOwl','machine','eraserShooter','pierce',
+['xueba','pencil','eraser','tallbook','butter','bomb','fire','oddBook','xueshen','xuebaShooter','healer','bookworm','monitor','examTrap','nightOwl','machine','eraserShooter','pierce',
  'butterShooter','blastPencil','firePencil','fireMachine','bouncy','megaWall','eraserPult','whiteout','hotEraser','encyclopedia','bookPult','examWall','torchShelf','butterMaster',
- 'paperBomber','fireLobber','chainBomb','finalBomb','crossFire'].forEach(k=>SPR[k]=mkImg('assets/spr/'+k+'.webp?v=20261210a'));
+ 'paperBomber','fireLobber','chainBomb','finalBomb','crossFire'].forEach(k=>SPR[k]=mkImg('assets/spr/'+k+'.webp?v=20261212a'));
 ['teacher','armed','prep','door','guard','giant','imp','armedPrep','armedDoor','pe','director','captain','giantGuard','boss','armed_nohat','prep_angry','door_noshield',
  'guard_nohelmet','armedPrep_angry','armedDoor_noshield','director_nocase','giantGuard_nohelmet',
- 'pe_run','teacher_noglass','prep_noglass','prep_angry_noglass','armedPrep_noglass','armedPrep_angry_noglass'].forEach(k=>SPR['t_'+k]=mkImg('assets/spr/t_'+k+'.webp?v=20261210a'));
-const DESK_IMG=mkImg('assets/desk.webp?v=20261210a');
-const PH={eraser:70,tallbook:92,megaWall:92,encyclopedia:102,examWall:92,torchShelf:94,bouncy:80,hotEraser:76,eraserShooter:76,bookworm:90,
+ 'guard_hero','pe_run','teacher_noglass','prep_noglass','prep_angry_noglass','armedPrep_noglass','armedPrep_angry_noglass'].forEach(k=>SPR['t_'+k]=mkImg('assets/spr/t_'+k+'.webp?v=20261212a'));
+const DESK_IMG=mkImg('assets/desk.webp?v=20261212a');
+const PH={oddBook:84,eraser:70,tallbook:92,megaWall:92,encyclopedia:102,examWall:92,torchShelf:94,bouncy:80,hotEraser:76,eraserShooter:76,bookworm:90,
   bomb:72,chainBomb:72,finalBomb:82,fire:78,crossFire:78,examTrap:50,whiteout:64};
 const WALLS={eraser:1,tallbook:1,megaWall:1,encyclopedia:1,examWall:1,torchShelf:1,bouncy:1,hotEraser:1,eraserShooter:1,bookworm:1};
 // 切片变形：把图横切成细条，disp(v) 给出高度 v（0=脚底，1=头顶）处的水平偏移，做出弯腰、迈腿、甩头的效果
@@ -948,14 +969,15 @@ function drawZombieSprite(g,z,x,y){
     if(walking){ const puff=Math.max(0,1-a1*3); if(puff>0){ g.fillStyle='rgba(170,150,120,'+(0.4*puff).toFixed(3)+')'; g.beginPath(); g.ellipse(x+w*0.22,fy-2,5+9*(1-puff),3+2*(1-puff),0,0,7); g.fill(); } }
   }
   g.save(); if(seated){ g.beginPath(); g.rect(x-220,fy-420,440,420); g.clip(); }
-  g.translate(x+dx,fy+dy); g.scale(sx,sy); drawWarp(g,img,w,h,disp);
+  if(z.charmed&&!z.dead){ g.fillStyle='rgba(185,139,220,.35)'; g.beginPath(); g.ellipse(x,fy,w*0.42,9,0,0,7); g.fill(); }
+  g.translate(x+dx,fy+dy); g.scale(sx*(z.charmed?-1:1),sy); drawWarp(g,img,w,h,disp);
   if(z.hit>0.04){ g.globalCompositeOperation='lighter'; g.globalAlpha=0.16; drawWarp(g,img,w,h,disp); g.globalCompositeOperation='source-over'; g.globalAlpha=1; }
   // 头顶标记画在同一个变换里，跟着弯腰、发抖、颠步、压扁一起动
   const [fx,fyr]=HEAD[key]||[.5,.04], hx=-w/2+w*fx+disp(1-fyr), hy=-h+h*fyr;
   drawHeadMarks(g,z,hx,hy,big?1.2:1);
   g.restore();
   if(seated&&ready(DESK_IMG)){ const dh=h*(big?0.3:0.4), dw=dh*200/194*1.15; g.drawImage(DESK_IMG,x-dw*0.62,fy-dh+3,dw,dh); }
-  return {top:fy+dy-h*sy, hx:x+dx+hx*sx, hy:fy+dy+hy*sy};
+  return {top:fy+dy-h*sy, hx:x+dx+hx*sx*(z.charmed?-1:1), hy:fy+dy+hy*sy};
 }
 
 // ====================== 游戏状态 ======================
@@ -964,12 +986,14 @@ function newGame(mode,level){
   let cfg=null;
   if(mode==='adventure') cfg=LEVELS[level];
   else if(mode==='belt') cfg=BELT_CFG;
+  else if(mode==='dqq') cfg={name:'斗蛐蛐 · 自由对战'};
   else cfg={name:'最终关 · 校长决战'};
   G={mode,level,cfg,t:0,sun:cfg.sun||0,plants:[],zombies:[],proj:[],flowers:[],fx:[],
     carts:Array.from({length:ROWS},()=>({state:'idle',x:GX-32})),cardCd:{},belt:[],beltTimer:1,
     sel:null,shovel:false,paused:false,speed:1,over:false,events:[],evIdx:0,seen:{},skyTimer:5,banner:null,
     boss:null,fireballs:[],hover:null,conveyor:mode!=='adventure',shake:0,winning:false,winT:null};
-  if(mode!=='boss') G.events=genEvents(cfg);
+  if(mode!=='boss'&&mode!=='dqq') G.events=genEvents(cfg);
+  if(mode==='dqq'){ G.conveyor=false; G.dqq={phase:'setup',tab:'s',escaped:0,t:0,snap:null}; G.carts.forEach(c=>c.state='gone'); G.skyTimer=1e9; G.winning=true; }
   if(mode==='boss'){
     G.boss={hp:20000,max:20000,left:GX+7*CW-10,x:GX+8*CW-10,spawnT:8,fireT:14,giantT:40,warn:null,shake:0,talk:'谁让你们在走廊奔跑的！',talkT:3};
     G.belt=['pencil','pencil','pencil','eraser'];
@@ -977,11 +1001,12 @@ function newGame(mode,level){
   if(mode==='belt') G.belt=['pencil','pencil'];
   PLANT_ORDER.forEach(k=>G.cardCd[k]=(cfg.easy||k==='xueba'||k==='pencil'||k==='eraser')?0:PD[k].cd*0.5);
   ['menu','end','dex'].forEach(id=>$(id).style.display='none');
-  $('sunbox').innerHTML=G.conveyor?'<div class="ic">🛤️</div><div style="font-size:15px">传送带</div>':'<img class="ic" src="assets/flower.webp?v=20261210a" alt="小红花"><div id="sun">'+G.sun+'</div>';
-  $('cards').className=G.conveyor?'belt':'';
-  $('speedBtn').innerHTML='<img class="ti" src="assets/tool_speed.webp?v=20261210a" alt=""><small>1倍速</small>';
+  $('sunbox').innerHTML=mode==='dqq'?'<div class="ic">🦗</div><div style="font-size:15px">斗蛐蛐</div>':G.conveyor?'<div class="ic">🛤️</div><div style="font-size:15px">传送带</div>':'<img class="ic" src="assets/flower.webp?v=20261212a" alt="小红花"><div id="sun">'+G.sun+'</div>';
+  $('cards').className=G.conveyor?'belt':mode==='dqq'?'dqq':'';
+  $('dqqBar').style.display=mode==='dqq'?'flex':'none'; dqqBarUI();
+  $('speedBtn').innerHTML='<img class="ti" src="assets/tool_speed.webp?v=20261212a" alt=""><small>1倍速</small>';
   renderCards();
-  banner(cfg.name,2.5); SFX.start(); MUS.paused=null;
+  banner(mode==='dqq'?'斗蛐蛐：先布阵，再开战！':cfg.name,2.5); SFX.start(); MUS.paused=null;
 }
 function pickType(types,p){
   const arr=[]; let tot=0;
@@ -1086,33 +1111,33 @@ function bossHit(d){
   const b=G.boss; if(!b||b.dead) return; b.hp-=d; b.shake=0.12; SFX.bossHurt();
   if(b.hp<=0){ b.hp=0; b.dead=true; G.shake=1; SFX.bossDie();
     for(let i=0;i<8;i++) addFx({type:'boom',x:b.x+rand(-80,80),y:rand(150,480),dur:1+Math.random(),r:150});
-    G.zombies.forEach(z=>kill(z)); G.fireballs=[];
-    banner('校长被打败啦！',3,'#ffd34d'); G.winT=2.2; G.winning=true; }
+    G.zombies.forEach(z=>kill(z)); G.fireballs=[]; G.winning=true; G.egg={t:0,bx:b.x}; }
 }
 
 // ====================== 更新 ======================
 function hasTarget(row,x){
   if(G.boss&&!G.boss.dead) return true;
-  return G.zombies.some(z=>!z.dead&&z.row===row&&z.x>x-10&&z.x<W-15&&!z.fly);
+  return G.zombies.some(z=>!z.dead&&!z.charmed&&z.row===row&&z.x>x-10&&z.x<W-15&&!z.fly);
 }
 function nearestAhead(row,x){
-  let best=null; for(const z of G.zombies){ if(!z.dead&&!z.fly&&z.row===row&&z.x>x-10&&z.x<W-15&&(!best||z.x<best.x)) best=z; } return best;
+  let best=null; for(const z of G.zombies){ if(!z.dead&&!z.charmed&&!z.fly&&z.row===row&&z.x>x-10&&z.x<W-15&&(!best||z.x<best.x)) best=z; } return best;
 }
 function plantAhead(z){
+  if(z.charmed) return null;
   let best=null; const reach=isG(z)?70:45;
   for(const p of G.plants){ if(!p.dead&&!PD[p.type].trap&&p.row===z.row&&p.cx<=z.x+10&&z.x-p.cx<reach&&(!best||p.cx>best.cx)) best=p; }
   return best;
 }
 function boom(p,radCols,radRows,dmg){
   const range=CW*(radCols+0.5);
-  for(const z of G.zombies){ if(!z.dead&&Math.abs(z.row-p.row)<=radRows&&Math.abs(z.x-p.cx)<range) damage(z,dmg,'blast'); }
+  for(const z of G.zombies){ if(!z.dead&&!z.charmed&&Math.abs(z.row-p.row)<=radRows&&Math.abs(z.x-p.cx)<range) damage(z,dmg,'blast'); }
   G.fireballs=G.fireballs.filter(f=>!(Math.abs(f.row-p.row)<=radRows&&Math.abs(f.x-p.cx)<range+20));
   if(G.boss&&p.cx+range>G.boss.left) bossHit(dmg*0.8);
   addFx({type:'boom',x:p.cx,y:p.cy,dur:0.9,r:radCols>1?230:150,big:radCols>1});
   G.shake=0.5; SFX.boom(); p.dead=true;
 }
 function burnRow(p){
-  for(const z of G.zombies){ if(!z.dead&&z.row===p.row) damage(z,1800,'blast'); }
+  for(const z of G.zombies){ if(!z.dead&&!z.charmed&&z.row===p.row) damage(z,1800,'blast'); }
   G.fireballs=G.fireballs.filter(f=>f.row!==p.row);
   if(G.boss) bossHit(1200);
   addFx({type:'fire',row:p.row,dur:0.9}); SFX.whoosh(); p.dead=true;
@@ -1151,6 +1176,7 @@ function lobFrom(p){
   G.proj.push(pr); p.anim=0.2; SFX.lob(); return true;
 }
 function update(dt){
+  if(G.egg){ G.egg.t+=dt; updateFx(dt); if(G.egg.t>=EGG_END&&!G.over){ G.egg=null; win(); } return; }
   G.t+=dt;
   if(G.winT!=null){ G.winT-=dt; if(G.winT<=0){ G.winT=null; win(); return; } }
   if(G.shake>0) G.shake-=dt;
@@ -1162,7 +1188,7 @@ function update(dt){
     else spawnZombie(e.type,e.row);
   }
   // 天上掉小红花
-  if(!G.conveyor){ G.skyTimer-=dt; if(G.skyTimer<=0){ G.skyTimer=G.cfg.easy?rand(5.5,7.5):rand(8,11); G.flowers.push({x:rand(GX+30,W-60),y:-30,ty:rand(GY+60,H-40),vy:60,v:25,life:12}); } }
+  if(!G.conveyor&&G.mode!=='dqq'){ G.skyTimer-=dt; if(G.skyTimer<=0){ G.skyTimer=G.cfg.easy?rand(5.5,7.5):rand(8,11); G.flowers.push({x:rand(GX+30,W-60),y:-30,ty:rand(GY+60,H-40),vy:60,v:25,life:12}); } }
   // 传送带
   if(G.conveyor){ G.beltTimer-=dt; if(G.beltTimer<=0){ G.beltN=(G.beltN||0)+1; G.beltTimer=G.mode==='boss'?3.0:(G.beltN<6?4:10.5); if(G.belt.length<8){ G.belt.push(pickBelt()); renderCards(); } } }
   for(const k in G.cardCd) G.cardCd[k]=Math.max(0,G.cardCd[k]-dt);
@@ -1174,7 +1200,7 @@ function update(dt){
     if(p.hp<=0){ if(p.type==='examWall'&&!p.exploded){ p.exploded=1; addFx({type:'text',text:'题海爆炸！',x:p.cx,y:p.cy-50,dur:1,color:'#e02424'}); boom(p,1,1,1200); } p.dead=true; continue; }
     p.anim=Math.max(0,p.anim-dt); p.hurt=Math.max(0,p.hurt-dt);
     const d=PD[p.type];
-    if(d.prod){ p.timer-=dt; if(p.timer<=0){ p.timer=rand(d.prod[0],d.prod[1]); SFX.sparkle(); G.flowers.push({x:p.cx+rand(-15,15),y:p.cy-20,ty:p.cy+18,vy:-140,g:400,v:25,life:12}); } }
+    if(d.prod&&G.mode!=='dqq'){ p.timer-=dt; if(p.timer<=0){ p.timer=rand(d.prod[0],d.prod[1]); SFX.sparkle(); G.flowers.push({x:p.cx+rand(-15,15),y:p.cy-20,ty:p.cy+18,vy:-140,g:400,v:25,life:12}); } }
     if(p.type==='xueshen') G.auto=true;
     if(p.type==='nightOwl'){ p.life-=dt; if(p.life<=0){ p.dead=true; addFx({type:'text',text:'熬不动了…',x:p.cx,y:p.cy-40,dur:1.2,color:'#aaa'}); continue; } }
     if(p.type==='healer'){ for(const q of G.plants){ if(!q.dead&&Math.abs(q.row-p.row)<=1&&Math.abs(q.col-p.col)<=1&&q.hp<q.maxhp&&q.maxhp<9000) q.hp=Math.min(q.maxhp,q.hp+40*dt); } }
@@ -1225,7 +1251,16 @@ function update(dt){
       if(t.type==='whiteout'){ z.slipped=z.slipped||{}; if(!z.slipped[t.id]){ z.slipped[t.id]=1; z.eating=false; z.push={t:0,dur:0.35,x0:z.x,x1:z.x+CW,hop:0}; stunZ(z,0.8,'slip'); t.uses--; if(t.uses<=0) t.dead=true; tag(z,'踩到修正液滑倒啦！','#fff'); SFX.boing(); trapped=true; break; } }
     }
     if(trapped) continue;
-    const p=plantAhead(z);
+    if(z.charmed){ updateCharmed(z,dt,spd); continue; }
+    const cf=charmedAhead(z), p0=plantAhead(z);
+    if(cf&&(!p0||cf.x>p0.cx)){                                   // 先打挡在前面的倒戈老师
+      z.eating=true;
+      if(isG(z)){ z.smash+=dt; if(z.smash>=1.4){ z.smash=0; damage(cf,1500,'blast'); G.shake=0.3; SFX.smash(); } }
+      else { damage(cf,z.dps*(z.buff?1.3:1)*dt,'lob',true); const sw=Math.floor(z.phase/(Math.PI*2)); if(sw!==z.lastSwing){ z.lastSwing=sw; SFX.smack(); } }
+      z.phase+=dt*9; continue;
+    }
+    const p=p0;
+    if(p&&p.type==='oddBook'&&!(ZD[z.type].hurdle&&!z.jumped)){ charm(z,p); continue; }   // 啃到怪味书本：倒戈
     if(p){
       if(ZD[z.type].hurdle&&!z.jumped){
         z.jumped=true;
@@ -1249,6 +1284,7 @@ function update(dt){
       const imp=spawnZombie('imp',z.row,z.x-30); imp.fly={t:0,dur:1.1,x0:z.x-30,x1:enc?enc.cx+50:x1,blocked:!!enc};
       SFX.impFly(); addFx({type:'text',text:'去吧，书包小鬼！',x:z.x,y:cy(z.row)-110,dur:1.3,color:'#ffd34d'});
     }
+    if(G.mode==='dqq'){ if(z.x<GX-30){ z.dead=true; G.dqq.escaped++; addFx({type:'text',text:'溜进办公室了',x:GX,y:cy(z.row)-40,dur:1,color:'#fff'}); } continue; }
     const cart=G.carts[z.row];
     if(z.x<GX-20&&cart.state==='idle'){ cart.state='go'; SFX.cart(); }
     if(z.x<40){ lose(); return; }
@@ -1260,7 +1296,7 @@ function update(dt){
       pr.x+=460*dt;
       if(!pr.flame){ for(const pl of G.plants){ if(pl.type==='torchShelf'&&!pl.dead&&pl.row===pr.row&&Math.abs(pl.cx-pr.x)<24){ pr.flame=true; pr.dmg=Math.max(pr.dmg,25); break; } } }
       if(G.boss&&!G.boss.dead&&pr.x>=G.boss.left){ bossHit(pr.dmg); pr.dead=true; continue; }
-      let hit=null; for(const z of G.zombies){ if(!z.dead&&!z.fly&&z.row===pr.row&&Math.abs(z.x-pr.x)<z.hw&&!(pr.hits&&pr.hits.has(z.id))&&(!hit||z.x<hit.x)) hit=z; }
+      let hit=null; for(const z of G.zombies){ if(!z.dead&&!z.charmed&&!z.fly&&z.row===pr.row&&Math.abs(z.x-pr.x)<z.hw&&!(pr.hits&&pr.hits.has(z.id))&&(!hit||z.x<hit.x)) hit=z; }
       if(hit){
         if(hit.shield>0&&!pr.flame) SFX.shieldHit(); else SFX.hit(pr.flame);
         damage(hit,pr.dmg,pr.flame?'fire':'straight');
@@ -1278,7 +1314,7 @@ function update(dt){
       if(k>=1){
         pr.dead=true; const L=pr.L;
         if(pr.target==='boss') bossHit(pr.dmg);
-        else { let z=pr.target; if(!z||z.dead||z.fly) z=G.zombies.find(q=>!q.dead&&!q.fly&&q.row===pr.row&&Math.abs(q.x-pr.tx)<40);   // 目标跳到空中了就砸空，不会在地上命中半空的人
+        else { let z=pr.target; if(!z||z.dead||z.fly) z=G.zombies.find(q=>!q.dead&&!q.charmed&&!q.fly&&q.row===pr.row&&Math.abs(q.x-pr.tx)<40);   // 目标跳到空中了就砸空，不会在地上命中半空的人
           if(z){
             if(pr.look==='butter') SFX.splat(); else if(pr.look==='erase') SFX.boing(); else if(pr.look==='book') SFX.thump(); else SFX.hit(pr.look==='fire');
             const hx=z.x;
@@ -1304,7 +1340,7 @@ function update(dt){
 
   // 作业小推车
   for(let r=0;r<ROWS;r++){ const c=G.carts[r]; if(c.state!=='go') continue;
-    c.x+=520*dt; for(const z of G.zombies){ if(!z.dead&&!z.fly&&z.row===r&&Math.abs(z.x-c.x)<40) damage(z,99999,'blast'); }
+    c.x+=520*dt; for(const z of G.zombies){ if(!z.dead&&!z.charmed&&!z.fly&&z.row===r&&Math.abs(z.x-c.x)<40) damage(z,99999,'blast'); }
     if(c.x>W+60) c.state='gone'; }
 
   // 小红花（学神在场时自动收集）
@@ -1318,7 +1354,41 @@ function update(dt){
   G.plants=G.plants.filter(p=>!p.dead); G.zombies=G.zombies.filter(z=>!z.dead);
   G.proj=G.proj.filter(p=>!p.dead); G.flowers=G.flowers.filter(f=>!f.dead); G.fireballs=G.fireballs.filter(f=>!f.dead);
 
-  if(G.mode!=='boss'&&!G.winning&&G.evIdx>=G.events.length&&G.zombies.length===0){ G.winning=true; G.winT=1.2; }
+  if(G.mode==='dqq'){ dqqCheck(dt); return; }
+  if(G.mode!=='boss'&&!G.winning&&G.evIdx>=G.events.length&&!G.zombies.some(z=>!z.charmed)){ G.winning=true; G.winT=1.2; }
+}
+// ---------- 怪味书本：倒戈 ----------
+function charm(z,p){
+  p.dead=true; z.charmed=true; z.eating=false; z.stun=0; z.stunBy=null; z.slow=0; z.smash=0;
+  tag(z,'被怪味熏晕，倒戈了！','#b98bdc'); addFx({type:'puff',x:p.cx,y:p.cy,dur:0.6,big:true}); SFX.fuse();
+}
+function charmedAhead(z){   // 普通老师前面（左边）挡着的倒戈老师
+  const reach=isG(z)?70:45; let best=null;
+  for(const q of G.zombies){ if(q!==z&&!q.dead&&q.charmed&&!q.fly&&q.row===z.row&&q.x<=z.x+10&&z.x-q.x<reach&&(!best||q.x>best.x)) best=q; }
+  return best;
+}
+function updateCharmed(z,dt,spd){   // 倒戈老师：转身往右走，打碰到的老师和校长
+  const reach=isG(z)?70:45; let foe=null;
+  for(const q of G.zombies){ if(q!==z&&!q.dead&&!q.charmed&&!q.fly&&q.row===z.row&&q.x>=z.x-10&&q.x-z.x<reach&&(!foe||q.x<foe.x)) foe=q; }
+  const atBoss=G.boss&&!G.boss.dead&&z.x>=G.boss.left-30;
+  if(foe||atBoss){ z.eating=true;
+    if(isG(z)){ z.smash+=dt; if(z.smash>=1.4){ z.smash=0; if(foe) damage(foe,1500,'blast'); else bossHit(600); G.shake=0.3; SFX.smash(); } }
+    else { if(foe) damage(foe,z.dps*dt,'lob',true); else bossHit(z.dps*0.5*dt); const sw=Math.floor(z.phase/(Math.PI*2)); if(sw!==z.lastSwing){ z.lastSwing=sw; SFX.smack(); } }
+  } else { z.eating=false; z.x+=spd*dt; if(z.x>W+40) z.dead=true; }
+  z.phase+=dt*(z.eating?9:4);
+}
+// ---------- 斗蛐蛐：胜负 ----------
+function dqqSides(){
+  const st=G.plants.filter(p=>!p.dead&&!PD[p.type].trap&&!PD[p.type].instant).length+G.zombies.filter(z=>!z.dead&&z.charmed).length;
+  const te=G.zombies.filter(z=>!z.dead&&!z.charmed).length;
+  return {st,te};
+}
+function dqqCheck(dt){
+  const D=G.dqq; if(D.phase!=='battle') return; D.t+=dt;
+  const {st,te}=dqqSides(); let res=null;
+  if(te===0&&st===0) res='draw'; else if(te===0) res='students'; else if(st===0) res='teachers';
+  else if(D.t>=DQQ_LIMIT){ const tScore=te+D.escaped; res=st>tScore?'students':st<tScore?'teachers':'draw'; }
+  if(res){ D.phase='done'; D.result=res; G.over=true; SFX.win(); const me=G; setTimeout(()=>{ if(G===me) showDqqEnd(); },1200); }
 }
 function updateFx(dt){ for(const f of G.fx) f.t+=dt; G.fx=G.fx.filter(f=>f.t<f.dur); }
 function updateBoss(dt){
@@ -1326,13 +1396,20 @@ function updateBoss(dt){
   b.shake=Math.max(0,b.shake-dt); if(b.talkT>0) b.talkT-=dt;
   const talk=s=>{ b.talk=s; b.talkT=2.5; };
   b.spawnT-=dt;
-  if(b.spawnT<=0){ b.spawnT=rage?9:11; const n=rage?1+ri(2):1;
+  if(b.spawnT<=0){ b.spawnT=rage?10:12; const n=rage?1+ri(2):1;
     SFX.bossSummon(); for(let i=0;i<n;i++) spawnZombie((L=>L[ri(L.length)])(rage?['teacher','armed','prep','door','guard','armedDoor','director','captain','pe']:['teacher','teacher','armed','prep','door','guard','armedPrep']),ri(ROWS),b.left+rand(-10,20));
     if(Math.random()<0.4) talk(['全部给我回去上课！','叫你们家长来！','写检讨！','不许在走廊奔跑！'][ri(4)]); }
   if(!b.warn){ b.fireT-=dt; if(b.fireT<=0){
       let best=0,row=ri(ROWS); for(let r=0;r<ROWS;r++){ const n=G.plants.filter(p=>p.row===r).length; if(n>best){best=n;row=r;} }
       b.warn={row,t:1.6}; talk('烧掉你们的作业！'); SFX.bossWarn(); } }
   else { b.warn.t-=dt; if(b.warn.t<=0){ G.fireballs.push({row:b.warn.row,x:b.left,rot:0}); b.warn=null; b.fireT=rage?12:16; SFX.bossThrow(); } }
+  b.throwT=(b.throwT==null?6:b.throwT)-dt;
+  if(b.throwT<=0){ b.throwT=rage?9:13;                              // 校长把老师直接扔到场地中间
+    const type=(L=>L[ri(L.length)])(['teacher','armed','prep','door','guard','pe','armedDoor']);
+    const row=ri(ROWS), col=3+ri(4); let x1=cx(col);
+    const enc=G.plants.filter(q=>!q.dead&&q.type==='encyclopedia'&&q.row===row&&q.cx<b.left&&q.cx>x1).sort((a,c)=>c.cx-a.cx)[0];
+    const z=spawnZombie(type,row,b.left-20); z.fly={t:0,dur:1.05,x0:b.left-20,x1:enc?enc.cx+50:x1,h:150,blocked:!!enc};
+    talk(['飞过去！给我上课！','去！把他们抓回来！','接住你们的老师！'][ri(3)]); SFX.impFly(); }
   b.giantT-=dt;
   if(b.giantT<=0){ b.giantT=rage?30:40; spawnZombie(rage&&Math.random()<0.5?'giantGuard':'giant',ri(ROWS),b.left); talk('巨人老师，上！'); SFX.bossSummon(); SFX.smash(); }
 }
@@ -1359,8 +1436,8 @@ function showEnd(ok){
   let next='';
   if(ok&&G.mode==='adventure'){ next=G.level<LEVELS.length-1?`<button class="btn" id="nextBtn">下一关 ▶</button>`:`<button class="btn" id="nextBtn">👔 挑战校长！</button>`; }
   e.innerHTML= ok
-    ?`<img class="endart" src="assets/end_win.webp?v=20261210a" alt=""><h1>🔔 放学啦！</h1><h2>你守住了教室，老师们都被赶回办公室了！</h2>${G.mode==='boss'?'<h2>🎉 连校长都被打败了，学校是同学们的啦！</h2>':''}`
-    :`<img class="endart" src="assets/end_lose.webp?v=20261210a" alt=""><h1>🚨 警铃大作！</h1><h2>老师闯进了教室……全班都要被留堂了！</h2>`;
+    ?`<img class="endart" src="assets/end_win.webp?v=20261212a" alt=""><h1>🔔 放学啦！</h1><h2>你守住了教室，老师们都被赶回办公室了！</h2>${G.mode==='boss'?'<h2>🎉 连校长都被打败了，学校是同学们的啦！</h2>':''}`
+    :`<img class="endart" src="assets/end_lose.webp?v=20261212a" alt=""><h1>🚨 警铃大作！</h1><h2>老师闯进了教室……全班都要被留堂了！</h2>`;
   e.innerHTML+=`<div>${next}<button class="btn" id="againBtn">🔁 再来一次</button><button class="btn" id="toMenuBtn">🏠 返回菜单</button></div>`;
   const nb=$('nextBtn'); if(nb) nb.onclick=()=>{ if(G.level<LEVELS.length-1) newGame('adventure',G.level+1); else newGame('boss'); };
   $('againBtn').onclick=()=>newGame(G.mode,G.level);
@@ -1369,15 +1446,16 @@ function showEnd(ok){
 
 // ====================== 卡片 UI ======================
 const MERGE_KEYS=['xueshen','xuebaShooter','healer','bookworm','monitor','examTrap','nightOwl','machine','eraserShooter','pierce','butterShooter','blastPencil','firePencil','fireMachine','bouncy','megaWall','eraserPult','whiteout','hotEraser','encyclopedia','bookPult','examWall','torchShelf','butterMaster','paperBomber','fireLobber','chainBomb','finalBomb','crossFire'];
-const MERGE_ART=Object.fromEntries(MERGE_KEYS.map(k=>[k,'assets/merge_'+k+'.webp?v=20261210a']));
-const CARD_ART=Object.fromEntries(['xueba','pencil','eraser','tallbook','butter','bomb','fire'].map(k=>[k,'assets/card_'+k+'.webp?v=20261210a']));
-const FLOWER_IMG=typeof Image!=='undefined'?new Image():{}; FLOWER_IMG.src='assets/flower.webp?v=20261210a';
+const MERGE_ART=Object.fromEntries(MERGE_KEYS.map(k=>[k,'assets/merge_'+k+'.webp?v=20261212a']));
+const CARD_ART=Object.fromEntries(['xueba','pencil','eraser','tallbook','butter','bomb','fire','oddBook'].map(k=>[k,'assets/card_'+k+'.webp?v=20261212a']));
+const FLOWER_IMG=typeof Image!=='undefined'?new Image():{}; FLOWER_IMG.src='assets/flower.webp?v=20261212a';
 function cardCanvas(type,w=70,h=41,scale=0.44){
   const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; cv.style.width=w+'px'; cv.style.height=h+'px';
   const g=cv.getContext('2d'); g.scale(2,2); g.translate(w/2,h/2-1); g.scale(scale,scale); drawPlant(g,type,0,0,0,null); return cv;
 }
 function renderCards(){
   const box=$('cards'); box.innerHTML='';
+  if(G.mode==='dqq'){ renderDqqCards(box); return; }
   const list=G.conveyor?G.belt.map((t,i)=>({t,i})):PLANT_ORDER.map(t=>({t,i:t}));
   list.forEach(({t,i},n)=>{
     const d=document.createElement('div'); d.className='card'; d.dataset.key=i;
@@ -1386,10 +1464,26 @@ function renderCards(){
       im.src=CARD_ART[t]; d.appendChild(im); } else d.appendChild(cardCanvas(t));
     const inf=document.createElement('div'); inf.className='inf'; d.appendChild(inf);
     const nm=document.createElement('div'); nm.className='nm'; nm.textContent=PD[t].short; inf.appendChild(nm);
-    if(!G.conveyor){ const c=document.createElement('div'); c.className='cost'; c.innerHTML='<img src="assets/flower.webp?v=20261210a" alt="">'+PD[t].cost; inf.appendChild(c);
+    if(!G.conveyor){ const c=document.createElement('div'); c.className='cost'; c.innerHTML='<img src="assets/flower.webp?v=20261212a" alt="">'+PD[t].cost; inf.appendChild(c);
       const m=document.createElement('div'); m.className='cdm'; d.appendChild(m); }
     d.title=PD[t].name+'：'+TIP[t]+(n<9?`（快捷键 ${n+1}）`:'');
     d.onpointerdown=e=>{ e.preventDefault(); if(!G||G.over||G.paused) return; if(G.sel===i){ G.sel=null; return; } selectCard(i); if(G.sel===i){ drag={sx:e.clientX,sy:e.clientY,moved:false}; G.dragPos=null; } };
+    box.appendChild(d);
+  });
+}
+const TEACHER_ORDER=['teacher','armed','prep','door','guard','giant','imp','armedPrep','armedDoor','pe','director','captain','giantGuard'];
+function renderDqqCards(box){
+  const tab=document.createElement('div'); tab.className='card tabcard';
+  tab.innerHTML=G.dqq.tab==='s'?'<div class="big">👨‍🏫</div><div class="nm">切换老师</div>':'<div class="big">🧑‍🎓</div><div class="nm">切换同学</div>';
+  tab.onclick=()=>{ G.dqq.tab=G.dqq.tab==='s'?'t':'s'; G.sel=null; renderCards(); SFX.select(); }; box.appendChild(tab);
+  const list=G.dqq.tab==='s'?[...PLANT_ORDER,...MERGE_KEYS].map(k=>'s:'+k):TEACHER_ORDER.map(k=>'t:'+k);
+  list.forEach(key=>{
+    const [side,k]=key.split(':'); const d=document.createElement('div'); d.className='card'; d.dataset.key=key;
+    const src=side==='s'?(CARD_ART[k]||MERGE_ART[k]):'assets/teacher_'+k+'.webp'+'?v=20261212a';
+    if(src){ const im=document.createElement('img'); im.className='art'; im.src=src; im.onerror=()=>{ if(side==='s'&&im.parentNode) im.replaceWith(cardCanvas(k)); }; d.appendChild(im); } else d.appendChild(cardCanvas(k));
+    const nm=document.createElement('div'); nm.className='nm'; nm.textContent=side==='s'?(PD[k].short||PD[k].name):ZD[k].name; d.appendChild(nm);
+    d.title=side==='s'?PD[k].name:ZD[k].name;
+    d.onclick=()=>{ if(G.dqq.phase!=='setup') return; G.shovel=false; G.sel=G.sel===key?null:key; SFX.select(); };
     box.appendChild(d);
   });
 }
@@ -1402,6 +1496,7 @@ function selectCard(key){
 function updateCardsUI(){
   if(!G) return;
   const s=$('sun'); if(s) s.textContent=G.sun;
+  if(G.mode==='dqq'){ for(const d of $('cards').children) d.classList.toggle('sel',G.sel===d.dataset.key); $('shovelBtn').classList.toggle('sel',G.shovel); dqqBarUI(); return; }
   for(const d of $('cards').children){
     const key=G.conveyor?+d.dataset.key:d.dataset.key;
     d.classList.toggle('sel',G.sel===key);
@@ -1409,15 +1504,18 @@ function updateCardsUI(){
       d.querySelector('.cdm').style.height=(G.cardCd[key]/pd.cd*100)+'%'; }
   }
   $('shovelBtn').classList.toggle('sel',G.shovel);
-  const pb=$('pauseBtn'), pl=G.paused?'继续':'暂停'; if(pb.dataset.l!==pl){ pb.dataset.l=pl; pb.innerHTML='<img class="ti" src="assets/tool_pause.webp?v=20261210a" alt=""><small>'+pl+'</small>'; pb.classList.toggle('sel',G.paused); }
+  const pb=$('pauseBtn'), pl=G.paused?'继续':'暂停'; if(pb.dataset.l!==pl){ pb.dataset.l=pl; pb.innerHTML='<img class="ti" src="assets/tool_pause.webp?v=20261212a" alt=""><small>'+pl+'</small>'; pb.classList.toggle('sel',G.paused); }
 }
-function selectedType(){ if(G.sel==null) return null; return G.conveyor?G.belt[G.sel]:G.sel; }
+function selectedType(){ if(G.sel==null) return null; if(G.mode==='dqq') return String(G.sel).startsWith('s:')?G.sel.slice(2):null; return G.conveyor?G.belt[G.sel]:G.sel; }
+function selectedTeacher(){ return G&&G.mode==='dqq'&&G.sel&&String(G.sel).startsWith('t:')?G.sel.slice(2):null; }
 function tryPlant(r,c){
+  if(G.mode==='dqq'){ if(G.dqq.phase!=='setup') return;
+    const tk=selectedTeacher(); if(tk){ const z=spawnZombie(tk,r,cx(c)); z.x=cx(c)+rand(-8,8); SFX.plant(); return; } }
   const type=selectedType(); if(!type) return;
   if(G.mode==='boss'&&c>=7){ SFX.deny(); return; }
   const ex=getPlant(r,c); let fused=null;
   if(ex){ fused=fuseResult(type,ex.type); if(!fused){ SFX.deny(); return; } }
-  if(!G.conveyor){ const d=PD[type]; if(G.sun<d.cost||G.cardCd[type]>0) return; G.sun-=d.cost; G.cardCd[type]=d.cd; }
+  if(G.mode==='dqq'){} else if(!G.conveyor){ const d=PD[type]; if(G.sun<d.cost||G.cardCd[type]>0) return; G.sun-=d.cost; G.cardCd[type]=d.cd; }
   else { G.belt.splice(G.sel,1); }
   if(fused){
     ex.type=fused; ex.hp=ex.maxhp=PD[fused].hp; initPlantType(ex,true); ex.anim=0.3;
@@ -1426,6 +1524,7 @@ function tryPlant(r,c){
     addFx({type:'puff',x:ex.cx,y:ex.cy,dur:0.5,big:true});
     SFX.fuse();
   } else { addPlant(type,r,c); SFX.plant(); }
+  if(G.mode==='dqq') return;   // 斗蛐蛐：选中的卡可以连续放
   G.sel=null; if(G.conveyor) renderCards();
 }
 
@@ -1440,11 +1539,12 @@ function render(){
   const t=RT;
 
   // 悬停格
-  if(G.hover&&(G.sel!=null||G.shovel)){
+  if(G.hover&&(G.sel!=null||G.shovel)&&!(G.mode==='dqq'&&G.dqq.phase!=='setup')){
     const {r,c}=G.hover; ctx.fillStyle=G.shovel?'rgba(255,80,80,.25)':'rgba(255,255,255,.3)'; ctx.fillRect(GX+c*CW,GY+r*RH,CW,RH);
   }
   // 校长预警
   if(G.boss&&G.boss.warn&&Math.sin(t*20)>0){ ctx.fillStyle='rgba(255,40,0,.3)'; ctx.fillRect(GX,GY+G.boss.warn.row*RH,W-GX,RH); emo(ctx,'⚠️',GX+40,cy(G.boss.warn.row),40); }
+  if(G.mode==='dqq') drawLeftOffice();
   // 小推车
   for(let r=0;r<ROWS;r++){ const c=G.carts[r]; if(c.state!=='gone') drawCart(ctx,c.x,cy(r)+12); }
   // 校长
@@ -1464,6 +1564,8 @@ function render(){
     ctx.globalAlpha=0.5; drawPlant(ctx,fz||st,cx(c),cy(r),t,null); ctx.globalAlpha=1;
     if(fz) txt(ctx,'合成→'+PD[fz].name,cx(c),GY+r*RH+4,19,'#7CFC00','#000'); }
   if(G.dragPos&&st){ drawPlant(ctx,st,G.dragPos.x,G.dragPos.y-10,t,null); }
+  const stz=selectedTeacher(); if(G.hover&&stz&&!G.dragPos){ ctx.globalAlpha=0.5; drawZombie(ctx,makeZombie(stz,G.hover.r,cx(G.hover.c)),cx(G.hover.c),cy(G.hover.r)+6); ctx.globalAlpha=1; }
+  if(G.moving&&G.dragPos){ ctx.globalAlpha=0.85; if(G.moving.p) drawPlant(ctx,G.moving.p.type,G.dragPos.x,G.dragPos.y-10,t,null); else drawZombie(ctx,{...G.moving.z,eating:false},G.dragPos.x,G.dragPos.y-30); ctx.globalAlpha=1; }
   // 子弹
   for(const pr of G.proj){
     if(pr.k==='pencil'){ pencilShape(ctx,pr.x,pr.y,pr.long?54:30,7,0,pr.flame); if(pr.butter) butterBlock(ctx,pr.x-6,pr.y-8,0.6); if(pr.blast){ ctx.fillStyle='#e02424'; ctx.beginPath(); ctx.arc(pr.x+14,pr.y,4.5,0,7); ctx.fill(); } }
@@ -1483,18 +1585,72 @@ function render(){
     ctx.fillStyle='rgba(255,240,150,.5)'; ctx.beginPath(); ctx.arc(f.x,f.y,24,0,7); ctx.fill(); { const sz=44*(1+0.14*BOUNCE); if(FLOWER_IMG.complete&&FLOWER_IMG.naturalWidth){ ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(t*1.5); ctx.drawImage(FLOWER_IMG,-sz/2,-sz/2,sz,sz); ctx.restore(); } else emo(ctx,'💮',f.x,f.y,sz,t*1.5); } ctx.globalAlpha=1; }
   // 横幅
   if(G.banner){ const b=G.banner, k=b.t/b.dur; ctx.globalAlpha=Math.min(1,b.t*2,(b.dur-b.t)*4+0.2); txt(ctx,b.text,W/2+40,H/2,46*(1+(1-k)*0.1),b.color||'#fff','#3e2414'); ctx.globalAlpha=1; }
-  drawProgress();
+  if(G.egg) drawEgg(); else drawProgress();
   if(G.paused&&!G.over){ ctx.fillStyle='rgba(0,0,0,.4)'; ctx.fillRect(0,0,W,H); txt(ctx,'⏸ 课间休息（已暂停）',W/2,H/2,40,'#fff','#000'); }
   if(G.result==='lose'){ if(Math.sin(t*14)>0){ ctx.fillStyle='rgba(255,0,0,.35)'; ctx.fillRect(0,0,W,H); } emo(ctx,'🚨',60,60,60); txt(ctx,'🚨 警铃响了！老师进教室了！',W/2,H/2,44,'#fff','#8b0000'); }
   ctx.restore();
 }
-const ICON_TEACHER=mkImg('assets/icon_teacher.webp?v=20261210a'), ICON_BOSS=mkImg('assets/icon_boss.webp?v=20261210a');
+const ICON_TEACHER=mkImg('assets/icon_teacher.webp?v=20261212a'), ICON_BOSS=mkImg('assets/icon_boss.webp?v=20261212a');
 function headIcon(img,cx,cy,r){   // 圆形头像
   ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fillStyle='#fbf5e6'; ctx.fill(); ctx.clip();
   if(ready(img)) ctx.drawImage(img,cx-r,cy-r,r*2,r*2); else emo(ctx,'👨‍🏫',cx,cy,r*1.6);
   ctx.restore(); ctx.strokeStyle='#2a3550'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.stroke();
 }
+// ---------- 血条（设置里可开；斗蛐蛐模式默认显示） ----------
+const SET=(()=>{ try{ return Object.assign({plantHp:false,teacherHp:false},JSON.parse(localStorage.getItem('sd_set')||'{}')); }catch(e){ return {plantHp:false,teacherHp:false}; } })();
+function saveSet(){ try{ localStorage.setItem('sd_set',JSON.stringify(SET)); }catch(e){} }
+function showHp(kind){ if(!G) return false; if(G.mode==='dqq') return true; return kind==='p'?SET.plantHp:SET.teacherHp; }
+function hpBar(x,y,w,k,num,purple){
+  k=Math.max(0,Math.min(1,k)); const h=6;
+  ctx.fillStyle='rgba(42,53,80,.75)'; rr(ctx,x-w/2-1,y-1,w+2,h+2,3); ctx.fill();
+  ctx.fillStyle=purple?'#b98bdc':k>0.5?'#6a9e6e':k>0.25?'#e9b949':'#c8553d'; if(k>0) { rr(ctx,x-w/2,y,Math.max(2,w*k),h,2); ctx.fill(); }
+  if(num!=null) txt(ctx,String(num),x,y-8,12,'#fff','#2a3550');
+}
+// ---------- 左侧办公室（斗蛐蛐模式两边都是办公室） ----------
+function drawLeftOffice(){
+  ctx.fillStyle='#7f90ad'; ctx.fillRect(0,GY-10,GX,H-GY+10); ctx.fillStyle='#2a3550'; ctx.fillRect(GX-3,GY-10,3,H-GY+10);
+  for(let r=0;r<ROWS;r++){ ctx.fillStyle='#4f5f80'; ctx.fillRect(30,GY+r*RH+14,GX-60,74); ctx.strokeStyle='#2a3550'; ctx.lineWidth=2; ctx.strokeRect(30,GY+r*RH+14,GX-60,74);
+    ctx.fillStyle='#f2c14e'; ctx.beginPath(); ctx.arc(GX-38,GY+r*RH+52,3,0,7); ctx.fill(); }
+  ctx.fillStyle='#fbf5e6'; rr(ctx,GX/2-36,GY+226,72,30,6); ctx.fill(); txt(ctx,'办公室',GX/2,GY+241,16,'#2a3550');
+}
+function drawDqqHud(){
+  const D=G.dqq, {st,te}=dqqSides();
+  const text=D.phase==='setup'?`布阵中：同学 ${st} · 老师 ${te}`:D.phase==='battle'?`⏱ ${Math.max(0,Math.ceil(DQQ_LIMIT-D.t))}s　同学 ${st} vs 老师 ${te}`:'对战结束';
+  ctx.font='900 18px "PingFang SC",sans-serif'; const w=ctx.measureText(text).width+36;
+  ctx.fillStyle='rgba(251,245,230,.95)'; rr(ctx,W/2-w/2+40,GY+6,w,32,16); ctx.fill(); ctx.strokeStyle='#2a3550'; ctx.lineWidth=2.5; ctx.stroke();
+  txt(ctx,text,W/2+40,GY+22,18,'#2a3550');
+}
+// ---------- 校长关通关彩蛋 ----------
+const EGG_END=13.5;
+function drawEgg(){
+  const E=G.egg, t=E.t, bx=E.bx, gy=cy(3)+46;
+  ctx.fillStyle=`rgba(20,14,40,${Math.min(0.45,t*0.5)})`; ctx.fillRect(0,0,W,H);
+  // 校长：被打晕 → 被开除后转着圈飞走
+  if(ready(SPR.t_boss)){ const img=SPR.t_boss, h=230, w=img.naturalWidth*h/img.naturalHeight;
+    let x=bx-12, y=300, rot=0, sc=1.08;
+    if(t>9.6){ const k=Math.min(1,(t-9.6)/1.6); x+=k*420; y-=Math.sin(k*Math.PI)*260+k*120; rot=k*12; sc*=1-k*0.5; }
+    ctx.save(); ctx.translate(x,y+178*sc); ctx.rotate(rot); ctx.drawImage(img,-w/2*sc,-h*sc,w*sc,h*sc); ctx.restore();
+    if(t<9.6) emo(ctx,'💫',bx+25+Math.sin(t*4)*10,262,40); }
+  // 帅保安：从左边教室大步走进来
+  const enter=Math.min(1,Math.max(0,(t-1.2)/2.2)), gx=lerp(-80,bx-250,1-(1-enter)*(1-enter));
+  const img=SPR.t_guard_hero; if(ready(img)){ const h=195, w=img.naturalWidth*h/img.naturalHeight;
+    const walking=enter<1, ph=t*Math.PI*3, lunge=t>7.6&&t<9.8?Math.sin(Math.min(1,(t-7.6)/0.4)*Math.PI/2):0;
+    const disp=walking?(v=>(v<0.38?w*0.09*Math.sin(ph)*Math.pow(1-v/0.38,1.3):0)-w*0.04*v):(v=>-lunge*w*0.16*Math.pow(v,1.4)+Math.sin(t*3)*1.5*v);
+    ctx.fillStyle='rgba(42,53,80,.2)'; ctx.beginPath(); ctx.ellipse(gx,gy,w*0.3,8,0,0,7); ctx.fill();
+    ctx.save(); ctx.translate(gx,gy-(walking?Math.abs(Math.sin(ph))*6:0)); ctx.scale(-1,1); drawWarp(ctx,img,w,h,disp); ctx.restore();
+    if(t>11.4) emo(ctx,'😎',gx+30,gy-h-20+Math.sin(t*8)*4,34); }
+  const bubble=(x,y,s,who)=>{ ctx.font='900 20px "PingFang SC",sans-serif'; const w=ctx.measureText(s).width+34;
+    ctx.fillStyle='#fbf5e6'; rr(ctx,x-w/2,y-22,w,44,14); ctx.fill(); ctx.strokeStyle='#2a3550'; ctx.lineWidth=2.5; ctx.stroke(); txt(ctx,s,x,y,20,who==='g'?'#2a3550':'#c8553d'); };
+  if(t>3.4&&t<5.6) bubble(gx+60,gy-235,'校长，这个月的房租该交了！','g');
+  if(t>5.6&&t<7.6) bubble(bx-140,140,'我不交！我可是校长！','b');
+  if(t>7.6&&t<9.8){ bubble(gx+60,gy-235,'那好——你被开除了！','g'); if(t<7.9){ ctx.fillStyle=`rgba(255,255,255,${(7.9-t)*2})`; ctx.fillRect(0,0,W,H); } }
+  if(t>9.6&&t<11.6) txt(ctx,'啊——！',bx+120,120-(t-9.6)*30,30,'#c8553d','#fbf5e6');
+  if(t>9.8&&t<12){ const k=(t-9.8)/2.2; ctx.save(); ctx.translate(lerp(bx-60,W/2,k),lerp(260,180,k)); ctx.rotate(Math.sin(t*5)*0.2); ctx.fillStyle='#fbf5e6'; rr(ctx,-60,-34,120,68,6); ctx.fill(); ctx.strokeStyle='#2a3550'; ctx.lineWidth=2; ctx.stroke(); txt(ctx,'开除通知',0,-10,18,'#c8553d'); txt(ctx,'校长：你被开除了',0,14,11,'#2a3550'); ctx.restore(); }
+  if(t>11.4){ ctx.globalAlpha=Math.min(1,(t-11.4)*2); txt(ctx,'🎉 隐藏彩蛋：校长被保安开除了！',W/2+40,H/2+20,36,'#f2c14e','#2a3550'); ctx.globalAlpha=1; }
+  txt(ctx,'点屏幕跳过',W-70,H-16,13,'rgba(255,255,255,.7)');
+}
 function drawProgress(){
+  if(G.mode==='dqq'){ drawDqqHud(); return; }
   const NAVY='#2a3550';
   if(G.mode!=='boss'){
     const pw=270,ph=36,px=W-pw-12,py=H-ph-8;
@@ -1541,9 +1697,11 @@ function pos(e){ const b=cvs.getBoundingClientRect(); return {x:(e.clientX-b.lef
 let drag=null;
 function hoverAt(p){ const c=Math.floor((p.x-GX)/CW), r=Math.floor((p.y-GY)/RH); return (c>=0&&c<COLS&&r>=0&&r<ROWS)?{r,c}:null; }
 document.addEventListener('pointermove',e=>{ if(!drag||!G) return; if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8) drag.moved=true;
-  if(drag.moved){ const p=pos(e); G.dragPos=p; G.hover=hoverAt(p); } });
+  if(drag.moved){ const p=pos(e); G.dragPos=p; G.hover=hoverAt(p); G.moving=drag.move||null; } });
 document.addEventListener('pointerup',e=>{ if(!drag||!G){ drag=null; return; } const d=drag; drag=null; G.dragPos=null; if(!d.moved) return;
-  const h=hoverAt(pos(e)); if(h&&!G.over&&!G.paused) tryPlant(h.r,h.c); else G.sel=null; });
+  const h=hoverAt(pos(e));
+  if(d.move){ if(h){ if(d.move.z){ d.move.z.row=h.r; d.move.z.x=cx(h.c); } else if(!getPlant(h.r,h.c)){ const q=d.move.p; q.row=h.r; q.col=h.c; q.cx=cx(h.c); q.cy=cy(h.r); } SFX.plant(); } G.moving=null; return; }
+  if(h&&!G.over&&!G.paused) tryPlant(h.r,h.c); else G.sel=null; });
 document.addEventListener('pointercancel',()=>{ drag=null; if(G){ G.dragPos=null; } });
 cvs.addEventListener('pointermove',e=>{ if(!G) return; const {x,y}=pos(e); const c=Math.floor((x-GX)/CW), r=Math.floor((y-GY)/RH);
   G.hover=(c>=0&&c<COLS&&r>=0&&r<ROWS)?{r,c}:null; });
@@ -1557,7 +1715,14 @@ cvs.addEventListener('pointerdown',e=>{
   for(const f of G.flowers){ if(!f.col&&Math.hypot(f.x-x,f.y-y)<(e.pointerType==='mouse'?36:55)){ f.col=true; G.sun+=f.v; SFX.collect(); return; } }
   const c=Math.floor((x-GX)/CW), r=Math.floor((y-GY)/RH);
   if(c<0||c>=COLS||r<0||r>=ROWS){ G.sel=null; G.shovel=false; return; }
-  if(G.shovel){ const p=getPlant(r,c); if(p){ p.dead=true; SFX.shovel(); } G.shovel=false; return; }
+  if(G.egg){ G.egg.t=Math.max(G.egg.t,EGG_END-0.6); return; }
+  if(G.mode==='dqq'&&G.dqq.phase!=='setup') return;
+  if(G.shovel){ const p=getPlant(r,c); if(p){ p.dead=true; SFX.shovel(); }
+    if(G.mode==='dqq'){ const z=G.zombies.find(q=>!q.dead&&q.row===r&&Math.abs(q.x-cx(c))<CW/2); if(z&&!p){ z.dead=true; SFX.shovel(); } G.plants=G.plants.filter(q=>!q.dead); G.zombies=G.zombies.filter(q=>!q.dead); return; }
+    G.shovel=false; return; }
+  if(G.mode==='dqq'&&G.sel==null){   // 斗蛐蛐布阵：按住已放好的同学/老师，拖到别的格子
+    const z=G.zombies.find(q=>!q.dead&&q.row===r&&Math.abs(q.x-cx(c))<CW/2), p=getPlant(r,c);
+    if(z||p){ drag={sx:e.clientX,sy:e.clientY,moved:false,move:z?{z}:{p}}; G.dragPos=null; return; } }
   if(G.sel!=null) tryPlant(r,c);
 });
 window.addEventListener('keydown',e=>{
@@ -1569,26 +1734,59 @@ window.addEventListener('keydown',e=>{
 });
 $('shovelBtn').onclick=()=>{ if(G&&!G.over){ G.shovel=!G.shovel; G.sel=null; } };
 $('pauseBtn').onclick=()=>{ if(G&&!G.over) G.paused=!G.paused; };
-$('speedBtn').onclick=()=>{ if(!G) return; G.speed=G.speed===1?2:1; $('speedBtn').innerHTML=`<img class="ti" src="assets/tool_speed.webp?v=20261210a" alt=""><small>${G.speed}倍速</small>`; $('speedBtn').classList.toggle('sel',G.speed>1); };
+$('speedBtn').onclick=()=>{ if(!G) return; G.speed=G.speed===1?2:1; $('speedBtn').innerHTML=`<img class="ti" src="assets/tool_speed.webp?v=20261212a" alt=""><small>${G.speed}倍速</small>`; $('speedBtn').classList.toggle('sel',G.speed>1); };
 $('menuBtn').onclick=showMenu;
-function musBtnUI(){ const b=$('musBtn'); b.innerHTML='<img class="ti" src="assets/tool_music.webp?v=20261210a" alt=""><small>'+['全开','仅音效','静音'][AUD.mode]+'</small>'; b.classList.toggle('off',AUD.mode===2); }
+function musBtnUI(){ const b=$('musBtn'); b.innerHTML='<img class="ti" src="assets/tool_music.webp?v=20261212a" alt=""><small>'+['全开','仅音效','静音'][AUD.mode]+'</small>'; b.classList.toggle('off',AUD.mode===2); }
 $('musBtn').onclick=()=>{ AUD.mode=(AUD.mode+1)%3; try{localStorage.setItem('sd_audio',AUD.mode);}catch(e){} A(); applyAudioMode(); musBtnUI(); MUS.next=0; };
 musBtnUI();
 
 // ====================== 菜单 & 图鉴 ======================
-function showMenu(){ if(G){ G.over=true; } G=null; ['end','dex'].forEach(id=>$(id).style.display='none'); $('menu').style.display='flex'; $('levels').style.display='none'; $('cards').innerHTML=''; }
+function showMenu(){ if(G){ G.over=true; } G=null; $('dqqBar').style.display='none'; $('cards').className=''; ['end','dex'].forEach(id=>$(id).style.display='none'); $('menu').style.display='flex'; $('levels').style.display='none'; $('cards').innerHTML=''; }
 $('advBtn').onclick=()=>{ A(); const L=$('levels'); L.style.display=L.style.display==='none'?'block':'none';
   L.innerHTML=LEVELS.map((l,i)=>`<button class="btn small" data-l="${i}">${l.name}</button>`).join('');
   L.querySelectorAll('button').forEach(b=>b.onclick=()=>newGame('adventure',+b.dataset.l)); };
 $('beltBtn').onclick=()=>{ A(); newGame('belt'); };
 $('bossBtn').onclick=()=>{ A(); newGame('boss'); };
 $('dexBtn').onclick=()=>showDex('rule');
+$('dqqBtn').onclick=()=>{ A(); newGame('dqq'); };
+$('setBtn').onclick=showSettings;
+function showSettings(){
+  const P=$('setp'); P.style.display='flex';
+  const row=(k,label)=>`<div class="setrow">${label}<div class="tog ${SET[k]?'on':''}" data-k="${k}"></div></div>`;
+  P.innerHTML='<h1>⚙️ 设置</h1>'+row('plantHp','显示同学 / 文具血条')+row('teacherHp','显示老师血条')+'<div style="color:#24324f;font-size:14px">斗蛐蛐模式里双方血条一直显示</div><button class="btn" id="setClose">✔ 完成</button>';
+  P.querySelectorAll('.tog').forEach(t=>t.onclick=()=>{ SET[t.dataset.k]=!SET[t.dataset.k]; t.classList.toggle('on',SET[t.dataset.k]); saveSet(); SFX.select(); });
+  $('setClose').onclick=()=>{ P.style.display='none'; };
+}
+// ---------- 斗蛐蛐：按钮 ----------
+const DQQ_LIMIT=150;
+function dqqBarUI(){ if(!G||G.mode!=='dqq') return; const ph=G.dqq.phase; $('dqqBar').style.display=ph==='setup'?'flex':'none'; }
+function dqqSnapshot(){ return {plants:G.plants.filter(p=>!p.dead).map(p=>({type:p.type,row:p.row,col:p.col})),teachers:G.zombies.filter(z=>!z.dead).map(z=>({type:z.type,row:z.row,x:z.x}))}; }
+function dqqRestore(S){ G.plants=[]; G.zombies=[]; G.proj=[]; G.fx=[]; G.fireballs=[]; S.plants.forEach(q=>addPlant(q.type,q.row,q.col)); S.teachers.forEach(q=>{ const z=spawnZombie(q.type,q.row,q.x); z.x=q.x; }); }
+$('dqqGo').onclick=()=>{ if(!G||G.mode!=='dqq'||G.dqq.phase!=='setup') return; const {st,te}=dqqSides();
+  if(!st||!te){ banner(!st?'先放几个同学！':'先放几个老师！',1.6,'#c8553d'); SFX.deny(); return; }
+  G.dqq.snap=dqqSnapshot(); G.dqq.phase='battle'; G.dqq.t=0; G.dqq.escaped=0; G.sel=null; G.shovel=false; G.over=false;
+  banner('⚔️ 开战！',1.5,'#f2c14e'); SFX.schoolBell(); dqqBarUI(); };
+$('dqqClear').onclick=()=>{ if(!G||G.mode!=='dqq'||G.dqq.phase!=='setup') return; G.plants=[]; G.zombies=[]; SFX.shovel(); };
+$('dqqRand').onclick=()=>{ if(!G||G.mode!=='dqq'||G.dqq.phase!=='setup') return; G.plants=[]; G.zombies=[];
+  const S=[...PLANT_ORDER.filter(k=>k!=='xueba'),...MERGE_KEYS.filter(k=>!PD[k].instant&&!PD[k].prod)];
+  for(let r=0;r<ROWS;r++) for(let c=0;c<4;c++) if(Math.random()<0.55){ const k=S[ri(S.length)]; if(!PD[k].instant) addPlant(k,r,c); }
+  for(let i=0;i<10+ri(6);i++){ const k=TEACHER_ORDER[ri(TEACHER_ORDER.length)]; const z=spawnZombie(k,ri(ROWS),cx(5+ri(4))); z.x+=rand(-10,10); }
+  SFX.fuse(); };
+function showDqqEnd(){
+  const D=G.dqq, e=$('end'); e.style.display='flex';
+  const T={students:['🧑‍🎓 同学方获胜！','同学们守住了阵地'],teachers:['👨‍🏫 老师方获胜！','老师们笑到了最后'],draw:['🤝 平局！','双方同归于尽']}[D.result];
+  const {st,te}=dqqSides();
+  e.innerHTML=`<img class="endart" src="assets/end_${D.result==='teachers'?'lose':'win'}.webp?v=20261212a" alt=""><h1>${T[0]}</h1><h2>${T[1]}（剩余：同学 ${st} · 老师 ${te}${D.escaped?' · 溜进办公室的老师 '+D.escaped:''}）</h2>
+    <div><button class="btn" id="dqqAgain">🔁 原阵容再打一次</button><button class="btn" id="dqqEdit">✏️ 回到布阵</button><button class="btn" id="toMenuBtn">🏠 返回菜单</button></div>`;
+  const back=(go)=>{ const S=D.snap; e.style.display='none'; newGame('dqq'); dqqRestore(S); G.dqq.snap=S; if(go) $('dqqGo').onclick(); };
+  $('dqqAgain').onclick=()=>back(true); $('dqqEdit').onclick=()=>back(false); $('toMenuBtn').onclick=showMenu;
+}
 function smallCanvas(fn,w=72,h=72){ const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; cv.style.width=w+'px'; cv.style.height=h+'px'; cv.style.flex='none'; const g=cv.getContext('2d'); g.scale(2,2); g.scale(w/80,h/80); fn(g); return cv; }
 function dexCard(cv,name,sub,tip,weak){ const d=document.createElement('div'); d.className='dc'; d.appendChild(cv); const t=document.createElement('div');
   t.innerHTML=`<b>${name}</b>${sub?`<i>${sub}</i>`:''}<p>${tip}</p>${weak?`<p class="wk">克制：${weak}</p>`:''}`; d.appendChild(t); return d; }
 const plantCv=k=>smallCanvas(g=>{ g.translate(40,40); g.scale(0.72,0.72); drawPlant(g,k,0,0,0,null); });
 const TEACHER_KEYS=['teacher','armed','prep','door','guard','giant','imp','armedPrep','armedDoor','pe','director','captain','giantGuard','boss'];
-function teacherImg(k){ if(!TEACHER_KEYS.includes(k)) return null; const im=document.createElement('img'); im.src='assets/teacher_'+k+'.webp?v=20261210a'; im.style.cssText='width:72px;height:84px;object-fit:contain;background:#fbf5e6;border-radius:10px;flex:none'; return im; }
+function teacherImg(k){ if(!TEACHER_KEYS.includes(k)) return null; const im=document.createElement('img'); im.src='assets/teacher_'+k+'.webp?v=20261212a'; im.style.cssText='width:72px;height:84px;object-fit:contain;background:#fbf5e6;border-radius:10px;flex:none'; return im; }
 function artImg(k){ const src=MERGE_ART[k]||CARD_ART[k]; if(!src) return null; const im=document.createElement('img'); im.src=src; im.style.cssText='width:72px;height:84px;object-fit:contain;background:#fbf5e6;border-radius:10px;flex:none'; return im; }
 let DEX_TAB='rule';
 function showDex(tab){
@@ -1608,9 +1806,12 @@ function showDex(tab){
     rule('📝 <b>作业小推车</b><br>每排最后的防线。用完后老师再进门，警铃响，直接输。');
     rule('⚔️ <b>克制</b><br>不同老师怕不同的攻击，看"克制"页。');
     rule('🛤️ <b>传送带模式</b><br>不用小红花，卡片从传送带上送来。');
+    rule('🦗 <b>斗蛐蛐模式</b><br>同学、老师随便摆（按住能挪位置），点“开战”自动对打，一方全灭就分胜负。两边都是办公室，老师溜进去也不算输。');
+    rule('💜 <b>怪味书本</b><br>老师啃一口就倒戈，转身去打别的老师，走到校长面前还会打校长！');
+    rule('⚙️ <b>设置</b><br>可以打开同学和老师的血条。');
     rule('🥄 <b>铲子</b>：移除植物 &nbsp; ⏩ <b>加速</b> &nbsp; 🎵 <b>音乐开关</b>');
   } else if(DEX_TAB==='p'){
-    PLANT_ORDER.forEach(k=>{ let cv=plantCv(k); if(CARD_ART[k]){ cv=document.createElement('img'); cv.src=CARD_ART[k]; cv.style.cssText='width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none'; } gr.appendChild(dexCard(cv,PD[k].name,`<img src="assets/flower.webp?v=20261210a" style="width:1em;height:1em;vertical-align:-.12em"> ${PD[k].cost}`,TIP[k])); });
+    PLANT_ORDER.forEach(k=>{ let cv=plantCv(k); if(CARD_ART[k]){ cv=document.createElement('img'); cv.src=CARD_ART[k]; cv.style.cssText='width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none'; } gr.appendChild(dexCard(cv,PD[k].name,`<img src="assets/flower.webp?v=20261212a" style="width:1em;height:1em;vertical-align:-.12em"> ${PD[k].cost}`,TIP[k])); });
   } else if(DEX_TAB==='h'){
     FUSE_LIST.forEach(([a,b,r])=>gr.appendChild(dexCard(artImg(r)||plantCv(r),PD[r].name,`${PD[a].short||PD[a].name} ＋ ${PD[b].short||PD[b].name}`,TIP[r])));
   } else if(DEX_TAB==='z'){
@@ -1663,7 +1864,7 @@ const vpH=()=>Math.round((window.visualViewport&&window.visualViewport.height)||
 function fit(){ const app=$('app'); FITW=vpW(); FITH=vpH(); const s=Math.min(FITW/1000,FITH/624);
   app.style.transform=`scale(${s})`; app.style.left=Math.max(0,(FITW-1000*s)/2)+'px'; app.style.top=Math.max(0,(FITH-624*s)/2)+'px'; }
 // 阻止浏览器下拉刷新/页面回弹（图鉴等可滚动界面除外）
-document.addEventListener('touchmove',e=>{ if(!(e.target.closest&&e.target.closest('.overlay'))) e.preventDefault(); },{passive:false});
+document.addEventListener('touchmove',e=>{ if(!(e.target.closest&&e.target.closest('.overlay, #cards.dqq'))) e.preventDefault(); },{passive:false});
 window.addEventListener('resize',fit); window.addEventListener('orientationchange',()=>{ setTimeout(fit,300); setTimeout(fit,1000); });
 if(window.visualViewport) window.visualViewport.addEventListener('resize',fit);
 setInterval(()=>{ if(vpW()!==FITW||vpH()!==FITH) fit(); },500); fit();
@@ -1673,7 +1874,7 @@ document.addEventListener('pointerdown',()=>A(),{once:true});
 let last=performance.now();
 function loop(now){
   const dt=Math.min(0.05,(now-last)/1000); last=now; RT+=dt;
-  if(G){ if(!G.paused&&!G.over){ for(let i=0;i<G.speed&&!G.over;i++) update(dt); } else if(G.over) updateFx(dt); }
+  if(G){ if(!G.paused&&!G.over&&!(G.mode==='dqq'&&G.dqq.phase==='setup')){ for(let i=0;i<G.speed&&!G.over;i++) update(dt); } else if(G.over||G.egg) updateFx(dt); }
   if(G&&G.intense>0) G.intense-=dt; MUS.intense=G&&G.intense>0?1:0;
   if(!G) setMusic('menu'); else if(G.over||G.paused) setMusic(null); else setMusic(G.mode==='boss'?'boss':'level');
   musTick();
